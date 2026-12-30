@@ -211,16 +211,14 @@ def challenges_own(target, flag):
     body = OwnRequest(flag=flag, challenge_id=challenge_id)
     detailed = sdk.v4.post_challenge_own_detailed(body=body)
 
-    if detailed.status_code == 200:
-        res = detailed.parsed
-        if getattr(res, "success", False):
-            formatter.print_success(res.message)
-            if getattr(res, "points", 0):
-                formatter.print_success(f"Earned Points: {res.points}")
-        else:
-            fail(res.message)
-    elif detailed.status_code == 400:
-        res = detailed.parsed
-        fail(res.message if res else "Invalid request or flag.")
-    else:
+    if detailed.status_code != 200 or not detailed.parsed:
         fail_api("submit flag", detailed)
+
+    # The v4 success response only defines message and user_rank.
+    result = detailed.parsed
+    extra = result.additional_properties
+    if extra.get("success") is False:
+        fail(result.message or "Invalid flag.")
+    formatter.print_success(result.message or "Challenge flag accepted.")
+    if extra.get("points"):
+        formatter.print_success(f"Earned Points: {extra['points']}")
