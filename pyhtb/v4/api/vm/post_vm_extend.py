@@ -8,12 +8,12 @@ from ...client import AuthenticatedClient, Client
 from ...models.message import Message
 from ...models.spawn_request import SpawnRequest
 from ...models.vm_extend import VMExtend
-from ...types import UNSET, Response, Unset
+from ...types import Response
 
 
 def _get_kwargs(
     *,
-    body: SpawnRequest | Unset = UNSET,
+    body: SpawnRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -22,13 +22,9 @@ def _get_kwargs(
         "url": "/vm/extend",
     }
 
-    if isinstance(body, SpawnRequest):
-        _kwargs["json"] = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, SpawnRequest):
-        _kwargs["data"] = body.to_dict()
-        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -67,14 +63,13 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: SpawnRequest | Unset = UNSET,
+    body: SpawnRequest,
 ) -> Response[Message | VMExtend]:
     """Extend a machine / SP
 
      Extend the virtual machine.
 
     Args:
-        body (SpawnRequest): Schema definition for Spawn Request
         body (SpawnRequest): Schema definition for Spawn Request
 
     Raises:
@@ -99,14 +94,13 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: SpawnRequest | Unset = UNSET,
+    body: SpawnRequest,
 ) -> Message | VMExtend | None:
     """Extend a machine / SP
 
      Extend the virtual machine.
 
     Args:
-        body (SpawnRequest): Schema definition for Spawn Request
         body (SpawnRequest): Schema definition for Spawn Request
 
     Raises:
@@ -126,14 +120,13 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: SpawnRequest | Unset = UNSET,
+    body: SpawnRequest,
 ) -> Response[Message | VMExtend]:
     """Extend a machine / SP
 
      Extend the virtual machine.
 
     Args:
-        body (SpawnRequest): Schema definition for Spawn Request
         body (SpawnRequest): Schema definition for Spawn Request
 
     Raises:
@@ -156,14 +149,13 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: SpawnRequest | Unset = UNSET,
+    body: SpawnRequest,
 ) -> Message | VMExtend | None:
     """Extend a machine / SP
 
      Extend the virtual machine.
 
     Args:
-        body (SpawnRequest): Schema definition for Spawn Request
         body (SpawnRequest): Schema definition for Spawn Request
 
     Raises:

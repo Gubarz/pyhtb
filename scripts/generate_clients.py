@@ -83,6 +83,15 @@ def generate(package: str, work: Path) -> None:
     elif package == "v5":
         prepare_v5(spec["components"])
 
+    # The generator dispatches on the model type. When both encodings
+    # reference the same model it sets both json= and data= on one request.
+    for body in spec["components"].get("requestBodies", {}).values():
+        content = body.get("content", {})
+        json_schema = content.get("application/json", {}).get("schema", {})
+        form_schema = content.get("application/x-www-form-urlencoded", {}).get("schema")
+        if "$ref" in json_schema and json_schema == form_schema:
+            del content["application/x-www-form-urlencoded"]
+
     source = work / f"{name}.json"
     source.write_text(json.dumps(spec))
     output = work / package

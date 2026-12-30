@@ -8,12 +8,12 @@ from ...client import AuthenticatedClient, Client
 from ...models.own_error_response import OwnErrorResponse
 from ...models.own_request import OwnRequest
 from ...models.own_response import OwnResponse
-from ...types import UNSET, Response, Unset
+from ...types import Response
 
 
 def _get_kwargs(
     *,
-    body: OwnRequest | Unset = UNSET,
+    body: OwnRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -22,13 +22,9 @@ def _get_kwargs(
         "url": "/machine/own",
     }
 
-    if isinstance(body, OwnRequest):
-        _kwargs["json"] = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, OwnRequest):
-        _kwargs["data"] = body.to_dict()
-        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -67,14 +63,13 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: OwnRequest | Unset = UNSET,
+    body: OwnRequest,
 ) -> Response[OwnErrorResponse | OwnResponse]:
     """Submit flag
 
      Submit flag
 
     Args:
-        body (OwnRequest): Schema definition for Own Request
         body (OwnRequest): Schema definition for Own Request
 
     Raises:
@@ -99,14 +94,13 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: OwnRequest | Unset = UNSET,
+    body: OwnRequest,
 ) -> OwnErrorResponse | OwnResponse | None:
     """Submit flag
 
      Submit flag
 
     Args:
-        body (OwnRequest): Schema definition for Own Request
         body (OwnRequest): Schema definition for Own Request
 
     Raises:
@@ -126,14 +120,13 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: OwnRequest | Unset = UNSET,
+    body: OwnRequest,
 ) -> Response[OwnErrorResponse | OwnResponse]:
     """Submit flag
 
      Submit flag
 
     Args:
-        body (OwnRequest): Schema definition for Own Request
         body (OwnRequest): Schema definition for Own Request
 
     Raises:
@@ -156,14 +149,13 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: OwnRequest | Unset = UNSET,
+    body: OwnRequest,
 ) -> OwnErrorResponse | OwnResponse | None:
     """Submit flag
 
      Submit flag
 
     Args:
-        body (OwnRequest): Schema definition for Own Request
         body (OwnRequest): Schema definition for Own Request
 
     Raises:

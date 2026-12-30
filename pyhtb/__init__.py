@@ -819,25 +819,25 @@ class ClientV4(ClientV4Gen):
             tags=tags,
         )
 
-    def post_challenge_own(self, *, body: V4OwnRequest | V4Unset = V4UNSET) -> V4OwnMachineErrorResponse | V4OwnResponse | None:
+    def post_challenge_own(self, *, body: V4OwnRequest) -> V4OwnMachineErrorResponse | V4OwnResponse | None:
         return V4ApiChallengesPostChallengeOwn.sync(
             client=self,
             body=body,
         )
 
-    def post_challenge_own_detailed(self, *, body: V4OwnRequest | V4Unset = V4UNSET) -> V4Response[V4OwnMachineErrorResponse | V4OwnResponse]:
+    def post_challenge_own_detailed(self, *, body: V4OwnRequest) -> V4Response[V4OwnMachineErrorResponse | V4OwnResponse]:
         return V4ApiChallengesPostChallengeOwn.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_challenge_own_async(self, *, body: V4OwnRequest | V4Unset = V4UNSET) -> V4OwnMachineErrorResponse | V4OwnResponse | None:
+    async def post_challenge_own_async(self, *, body: V4OwnRequest) -> V4OwnMachineErrorResponse | V4OwnResponse | None:
         return await V4ApiChallengesPostChallengeOwn.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_challenge_own_async_detailed(self, *, body: V4OwnRequest | V4Unset = V4UNSET) -> V4Response[V4OwnMachineErrorResponse | V4OwnResponse]:
+    async def post_challenge_own_async_detailed(self, *, body: V4OwnRequest) -> V4Response[V4OwnMachineErrorResponse | V4OwnResponse]:
         return await V4ApiChallengesPostChallengeOwn.asyncio_detailed(
             client=self,
             body=body,
@@ -5001,97 +5001,97 @@ class ClientV4(ClientV4Gen):
             body=body,
         )
 
-    def post_vm_extend(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4VMExtend | None:
+    def post_vm_extend(self, *, body: V4SpawnRequest) -> V4Message | V4VMExtend | None:
         return V4ApiVmPostVmExtend.sync(
             client=self,
             body=body,
         )
 
-    def post_vm_extend_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4VMExtend]:
+    def post_vm_extend_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4VMExtend]:
         return V4ApiVmPostVmExtend.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_vm_extend_async(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4VMExtend | None:
+    async def post_vm_extend_async(self, *, body: V4SpawnRequest) -> V4Message | V4VMExtend | None:
         return await V4ApiVmPostVmExtend.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_vm_extend_async_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4VMExtend]:
+    async def post_vm_extend_async_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4VMExtend]:
         return await V4ApiVmPostVmExtend.asyncio_detailed(
             client=self,
             body=body,
         )
 
-    def post_vm_reset(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> Any | V4MessageSuccess | None:
+    def post_vm_reset(self, *, body: V4SpawnRequest) -> Any | V4MessageSuccess | None:
         return V4ApiVmPostVmReset.sync(
             client=self,
             body=body,
         )
 
-    def post_vm_reset_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[Any | V4MessageSuccess]:
+    def post_vm_reset_detailed(self, *, body: V4SpawnRequest) -> V4Response[Any | V4MessageSuccess]:
         return V4ApiVmPostVmReset.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_vm_reset_async(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> Any | V4MessageSuccess | None:
+    async def post_vm_reset_async(self, *, body: V4SpawnRequest) -> Any | V4MessageSuccess | None:
         return await V4ApiVmPostVmReset.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_vm_reset_async_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[Any | V4MessageSuccess]:
+    async def post_vm_reset_async_detailed(self, *, body: V4SpawnRequest) -> V4Response[Any | V4MessageSuccess]:
         return await V4ApiVmPostVmReset.asyncio_detailed(
             client=self,
             body=body,
         )
 
-    def post_vm_spawn(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4MessageSuccess | None:
+    def post_vm_spawn(self, *, body: V4SpawnRequest) -> V4Message | V4MessageSuccess | None:
         return V4ApiVmPostVmSpawn.sync(
             client=self,
             body=body,
         )
 
-    def post_vm_spawn_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4MessageSuccess]:
+    def post_vm_spawn_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4MessageSuccess]:
         return V4ApiVmPostVmSpawn.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_vm_spawn_async(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4MessageSuccess | None:
+    async def post_vm_spawn_async(self, *, body: V4SpawnRequest) -> V4Message | V4MessageSuccess | None:
         return await V4ApiVmPostVmSpawn.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_vm_spawn_async_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4MessageSuccess]:
+    async def post_vm_spawn_async_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4MessageSuccess]:
         return await V4ApiVmPostVmSpawn.asyncio_detailed(
             client=self,
             body=body,
         )
 
-    def post_vm_terminate(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4MessageSuccess | None:
+    def post_vm_terminate(self, *, body: V4SpawnRequest) -> V4Message | V4MessageSuccess | None:
         return V4ApiVmPostVmTerminate.sync(
             client=self,
             body=body,
         )
 
-    def post_vm_terminate_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4MessageSuccess]:
+    def post_vm_terminate_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4MessageSuccess]:
         return V4ApiVmPostVmTerminate.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_vm_terminate_async(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4MessageSuccess | None:
+    async def post_vm_terminate_async(self, *, body: V4SpawnRequest) -> V4Message | V4MessageSuccess | None:
         return await V4ApiVmPostVmTerminate.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_vm_terminate_async_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4MessageSuccess]:
+    async def post_vm_terminate_async_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4MessageSuccess]:
         return await V4ApiVmPostVmTerminate.asyncio_detailed(
             client=self,
             body=body,
@@ -5403,25 +5403,25 @@ class AuthenticatedClientV4(AuthenticatedClientV4Gen):
             tags=tags,
         )
 
-    def post_challenge_own(self, *, body: V4OwnRequest | V4Unset = V4UNSET) -> V4OwnMachineErrorResponse | V4OwnResponse | None:
+    def post_challenge_own(self, *, body: V4OwnRequest) -> V4OwnMachineErrorResponse | V4OwnResponse | None:
         return V4ApiChallengesPostChallengeOwn.sync(
             client=self,
             body=body,
         )
 
-    def post_challenge_own_detailed(self, *, body: V4OwnRequest | V4Unset = V4UNSET) -> V4Response[V4OwnMachineErrorResponse | V4OwnResponse]:
+    def post_challenge_own_detailed(self, *, body: V4OwnRequest) -> V4Response[V4OwnMachineErrorResponse | V4OwnResponse]:
         return V4ApiChallengesPostChallengeOwn.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_challenge_own_async(self, *, body: V4OwnRequest | V4Unset = V4UNSET) -> V4OwnMachineErrorResponse | V4OwnResponse | None:
+    async def post_challenge_own_async(self, *, body: V4OwnRequest) -> V4OwnMachineErrorResponse | V4OwnResponse | None:
         return await V4ApiChallengesPostChallengeOwn.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_challenge_own_async_detailed(self, *, body: V4OwnRequest | V4Unset = V4UNSET) -> V4Response[V4OwnMachineErrorResponse | V4OwnResponse]:
+    async def post_challenge_own_async_detailed(self, *, body: V4OwnRequest) -> V4Response[V4OwnMachineErrorResponse | V4OwnResponse]:
         return await V4ApiChallengesPostChallengeOwn.asyncio_detailed(
             client=self,
             body=body,
@@ -9585,97 +9585,97 @@ class AuthenticatedClientV4(AuthenticatedClientV4Gen):
             body=body,
         )
 
-    def post_vm_extend(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4VMExtend | None:
+    def post_vm_extend(self, *, body: V4SpawnRequest) -> V4Message | V4VMExtend | None:
         return V4ApiVmPostVmExtend.sync(
             client=self,
             body=body,
         )
 
-    def post_vm_extend_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4VMExtend]:
+    def post_vm_extend_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4VMExtend]:
         return V4ApiVmPostVmExtend.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_vm_extend_async(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4VMExtend | None:
+    async def post_vm_extend_async(self, *, body: V4SpawnRequest) -> V4Message | V4VMExtend | None:
         return await V4ApiVmPostVmExtend.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_vm_extend_async_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4VMExtend]:
+    async def post_vm_extend_async_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4VMExtend]:
         return await V4ApiVmPostVmExtend.asyncio_detailed(
             client=self,
             body=body,
         )
 
-    def post_vm_reset(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> Any | V4MessageSuccess | None:
+    def post_vm_reset(self, *, body: V4SpawnRequest) -> Any | V4MessageSuccess | None:
         return V4ApiVmPostVmReset.sync(
             client=self,
             body=body,
         )
 
-    def post_vm_reset_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[Any | V4MessageSuccess]:
+    def post_vm_reset_detailed(self, *, body: V4SpawnRequest) -> V4Response[Any | V4MessageSuccess]:
         return V4ApiVmPostVmReset.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_vm_reset_async(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> Any | V4MessageSuccess | None:
+    async def post_vm_reset_async(self, *, body: V4SpawnRequest) -> Any | V4MessageSuccess | None:
         return await V4ApiVmPostVmReset.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_vm_reset_async_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[Any | V4MessageSuccess]:
+    async def post_vm_reset_async_detailed(self, *, body: V4SpawnRequest) -> V4Response[Any | V4MessageSuccess]:
         return await V4ApiVmPostVmReset.asyncio_detailed(
             client=self,
             body=body,
         )
 
-    def post_vm_spawn(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4MessageSuccess | None:
+    def post_vm_spawn(self, *, body: V4SpawnRequest) -> V4Message | V4MessageSuccess | None:
         return V4ApiVmPostVmSpawn.sync(
             client=self,
             body=body,
         )
 
-    def post_vm_spawn_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4MessageSuccess]:
+    def post_vm_spawn_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4MessageSuccess]:
         return V4ApiVmPostVmSpawn.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_vm_spawn_async(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4MessageSuccess | None:
+    async def post_vm_spawn_async(self, *, body: V4SpawnRequest) -> V4Message | V4MessageSuccess | None:
         return await V4ApiVmPostVmSpawn.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_vm_spawn_async_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4MessageSuccess]:
+    async def post_vm_spawn_async_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4MessageSuccess]:
         return await V4ApiVmPostVmSpawn.asyncio_detailed(
             client=self,
             body=body,
         )
 
-    def post_vm_terminate(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4MessageSuccess | None:
+    def post_vm_terminate(self, *, body: V4SpawnRequest) -> V4Message | V4MessageSuccess | None:
         return V4ApiVmPostVmTerminate.sync(
             client=self,
             body=body,
         )
 
-    def post_vm_terminate_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4MessageSuccess]:
+    def post_vm_terminate_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4MessageSuccess]:
         return V4ApiVmPostVmTerminate.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_vm_terminate_async(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Message | V4MessageSuccess | None:
+    async def post_vm_terminate_async(self, *, body: V4SpawnRequest) -> V4Message | V4MessageSuccess | None:
         return await V4ApiVmPostVmTerminate.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_vm_terminate_async_detailed(self, *, body: V4SpawnRequest | V4Unset = V4UNSET) -> V4Response[V4Message | V4MessageSuccess]:
+    async def post_vm_terminate_async_detailed(self, *, body: V4SpawnRequest) -> V4Response[V4Message | V4MessageSuccess]:
         return await V4ApiVmPostVmTerminate.asyncio_detailed(
             client=self,
             body=body,
@@ -9775,25 +9775,25 @@ class ClientV5(ClientV5Gen):
             sp_tier=sp_tier,
         )
 
-    def post_machine_own(self, *, body: V5OwnRequest | V5Unset = V5UNSET) -> V5OwnErrorResponse | V5OwnResponse | None:
+    def post_machine_own(self, *, body: V5OwnRequest) -> V5OwnErrorResponse | V5OwnResponse | None:
         return V5ApiMachinesPostMachineOwn.sync(
             client=self,
             body=body,
         )
 
-    def post_machine_own_detailed(self, *, body: V5OwnRequest | V5Unset = V5UNSET) -> V5Response[V5OwnErrorResponse | V5OwnResponse]:
+    def post_machine_own_detailed(self, *, body: V5OwnRequest) -> V5Response[V5OwnErrorResponse | V5OwnResponse]:
         return V5ApiMachinesPostMachineOwn.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_machine_own_async(self, *, body: V5OwnRequest | V5Unset = V5UNSET) -> V5OwnErrorResponse | V5OwnResponse | None:
+    async def post_machine_own_async(self, *, body: V5OwnRequest) -> V5OwnErrorResponse | V5OwnResponse | None:
         return await V5ApiMachinesPostMachineOwn.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_machine_own_async_detailed(self, *, body: V5OwnRequest | V5Unset = V5UNSET) -> V5Response[V5OwnErrorResponse | V5OwnResponse]:
+    async def post_machine_own_async_detailed(self, *, body: V5OwnRequest) -> V5Response[V5OwnErrorResponse | V5OwnResponse]:
         return await V5ApiMachinesPostMachineOwn.asyncio_detailed(
             client=self,
             body=body,
@@ -10371,25 +10371,25 @@ class AuthenticatedClientV5(AuthenticatedClientV5Gen):
             sp_tier=sp_tier,
         )
 
-    def post_machine_own(self, *, body: V5OwnRequest | V5Unset = V5UNSET) -> V5OwnErrorResponse | V5OwnResponse | None:
+    def post_machine_own(self, *, body: V5OwnRequest) -> V5OwnErrorResponse | V5OwnResponse | None:
         return V5ApiMachinesPostMachineOwn.sync(
             client=self,
             body=body,
         )
 
-    def post_machine_own_detailed(self, *, body: V5OwnRequest | V5Unset = V5UNSET) -> V5Response[V5OwnErrorResponse | V5OwnResponse]:
+    def post_machine_own_detailed(self, *, body: V5OwnRequest) -> V5Response[V5OwnErrorResponse | V5OwnResponse]:
         return V5ApiMachinesPostMachineOwn.sync_detailed(
             client=self,
             body=body,
         )
 
-    async def post_machine_own_async(self, *, body: V5OwnRequest | V5Unset = V5UNSET) -> V5OwnErrorResponse | V5OwnResponse | None:
+    async def post_machine_own_async(self, *, body: V5OwnRequest) -> V5OwnErrorResponse | V5OwnResponse | None:
         return await V5ApiMachinesPostMachineOwn.asyncio(
             client=self,
             body=body,
         )
 
-    async def post_machine_own_async_detailed(self, *, body: V5OwnRequest | V5Unset = V5UNSET) -> V5Response[V5OwnErrorResponse | V5OwnResponse]:
+    async def post_machine_own_async_detailed(self, *, body: V5OwnRequest) -> V5Response[V5OwnErrorResponse | V5OwnResponse]:
         return await V5ApiMachinesPostMachineOwn.asyncio_detailed(
             client=self,
             body=body,

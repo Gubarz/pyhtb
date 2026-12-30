@@ -22,15 +22,10 @@ def _get_kwargs(
         "url": "/pwnbox/start",
     }
 
-    if isinstance(body, PwnboxRequest):
-        if not isinstance(body, Unset):
-            _kwargs["json"] = body.to_dict()
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
-        headers["Content-Type"] = "application/json"
-    if isinstance(body, PwnboxRequest):
-        if not isinstance(body, Unset):
-            _kwargs["data"] = body.to_dict()
-        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -77,7 +72,6 @@ def sync_detailed(
 
     Args:
         body (PwnboxRequest | Unset): Schema definition for Pwnbox Request
-        body (PwnboxRequest | Unset): Schema definition for Pwnbox Request
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,7 +103,6 @@ def sync(
 
     Args:
         body (PwnboxRequest | Unset): Schema definition for Pwnbox Request
-        body (PwnboxRequest | Unset): Schema definition for Pwnbox Request
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,7 +128,6 @@ async def asyncio_detailed(
      Start a Pwnbox instance.
 
     Args:
-        body (PwnboxRequest | Unset): Schema definition for Pwnbox Request
         body (PwnboxRequest | Unset): Schema definition for Pwnbox Request
 
     Raises:
@@ -165,7 +157,6 @@ async def asyncio(
      Start a Pwnbox instance.
 
     Args:
-        body (PwnboxRequest | Unset): Schema definition for Pwnbox Request
         body (PwnboxRequest | Unset): Schema definition for Pwnbox Request
 
     Raises:
