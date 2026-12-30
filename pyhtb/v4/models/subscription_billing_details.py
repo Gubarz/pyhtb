@@ -1,0 +1,148 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, Self, TypeVar, cast
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+T = TypeVar("T", bound="SubscriptionBillingDetails")
+
+
+@_attrs_define
+class SubscriptionBillingDetails:
+    """
+    Attributes:
+        billing_first_name (str | Unset):
+        billing_last_name (str | Unset):
+        billing_address1 (str | Unset):
+        billing_city (str | Unset):
+        billing_state (None | str | Unset):
+        billing_postal_code (str | Unset):
+        billing_country (str | Unset):
+        billing_vat_number (None | str | Unset):
+    """
+
+    billing_first_name: str | Unset = UNSET
+    billing_last_name: str | Unset = UNSET
+    billing_address1: str | Unset = UNSET
+    billing_city: str | Unset = UNSET
+    billing_state: None | str | Unset = UNSET
+    billing_postal_code: str | Unset = UNSET
+    billing_country: str | Unset = UNSET
+    billing_vat_number: None | str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        billing_first_name = self.billing_first_name
+
+        billing_last_name = self.billing_last_name
+
+        billing_address1 = self.billing_address1
+
+        billing_city = self.billing_city
+
+        billing_state: None | str | Unset
+        if isinstance(self.billing_state, Unset):
+            billing_state = UNSET
+        else:
+            billing_state = self.billing_state
+
+        billing_postal_code = self.billing_postal_code
+
+        billing_country = self.billing_country
+
+        billing_vat_number: None | str | Unset
+        if isinstance(self.billing_vat_number, Unset):
+            billing_vat_number = UNSET
+        else:
+            billing_vat_number = self.billing_vat_number
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({})
+        if billing_first_name is not UNSET:
+            field_dict["billing_first_name"] = billing_first_name
+        if billing_last_name is not UNSET:
+            field_dict["billing_last_name"] = billing_last_name
+        if billing_address1 is not UNSET:
+            field_dict["billing_address1"] = billing_address1
+        if billing_city is not UNSET:
+            field_dict["billing_city"] = billing_city
+        if billing_state is not UNSET:
+            field_dict["billing_state"] = billing_state
+        if billing_postal_code is not UNSET:
+            field_dict["billing_postal_code"] = billing_postal_code
+        if billing_country is not UNSET:
+            field_dict["billing_country"] = billing_country
+        if billing_vat_number is not UNSET:
+            field_dict["billing_vat_number"] = billing_vat_number
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        billing_first_name = d.pop("billing_first_name", UNSET)
+
+        billing_last_name = d.pop("billing_last_name", UNSET)
+
+        billing_address1 = d.pop("billing_address1", UNSET)
+
+        billing_city = d.pop("billing_city", UNSET)
+
+        def _parse_billing_state(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        billing_state = _parse_billing_state(d.pop("billing_state", UNSET))
+
+        billing_postal_code = d.pop("billing_postal_code", UNSET)
+
+        billing_country = d.pop("billing_country", UNSET)
+
+        def _parse_billing_vat_number(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        billing_vat_number = _parse_billing_vat_number(
+            d.pop("billing_vat_number", UNSET)
+        )
+
+        subscription_billing_details = cls(
+            billing_first_name=billing_first_name,
+            billing_last_name=billing_last_name,
+            billing_address1=billing_address1,
+            billing_city=billing_city,
+            billing_state=billing_state,
+            billing_postal_code=billing_postal_code,
+            billing_country=billing_country,
+            billing_vat_number=billing_vat_number,
+        )
+
+        subscription_billing_details.additional_properties = d
+        return subscription_billing_details
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

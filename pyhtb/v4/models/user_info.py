@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,6 +20,7 @@ class UserInfo:
     """Schema definition for User Info
 
     Attributes:
+        billing_country_code (None | str | Unset):
         avatar (str | Unset):  Example: string.
         beta_tester (int | Unset):
         can_access_dedilab (bool | Unset):
@@ -41,11 +42,11 @@ class UserInfo:
         is_vip (bool | Unset):
         is_sso_connected (bool | Unset):  Example: True.
         name (str | Unset):  Example: string.
-        onboarding_tutorial_complete (int | Unset):  Example: 1.
+        onboarding_tutorial_complete (bool | Unset):  Example: True.
         opt_in (int | Unset):
         rank_id (int | Unset):  Example: 3.
         server_id (int | Unset):
-        subscription_plan (str | Unset):  Example: string.
+        subscription_plan (None | str | Unset):  Example: string.
         team (ConnectionDataMachineType0 | None | Unset):
         timezone (str | Unset):  Example: string.
         university (None | str | Unset):
@@ -54,6 +55,7 @@ class UserInfo:
         account_id (str | Unset):
     """
 
+    billing_country_code: None | str | Unset = UNSET
     avatar: str | Unset = UNSET
     beta_tester: int | Unset = UNSET
     can_access_dedilab: bool | Unset = UNSET
@@ -75,11 +77,11 @@ class UserInfo:
     is_vip: bool | Unset = UNSET
     is_sso_connected: bool | Unset = UNSET
     name: str | Unset = UNSET
-    onboarding_tutorial_complete: int | Unset = UNSET
+    onboarding_tutorial_complete: bool | Unset = UNSET
     opt_in: int | Unset = UNSET
     rank_id: int | Unset = UNSET
     server_id: int | Unset = UNSET
-    subscription_plan: str | Unset = UNSET
+    subscription_plan: None | str | Unset = UNSET
     team: ConnectionDataMachineType0 | None | Unset = UNSET
     timezone: str | Unset = UNSET
     university: None | str | Unset = UNSET
@@ -90,6 +92,12 @@ class UserInfo:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.connection_data_machine_type_0 import ConnectionDataMachineType0
+
+        billing_country_code: None | str | Unset
+        if isinstance(self.billing_country_code, Unset):
+            billing_country_code = UNSET
+        else:
+            billing_country_code = self.billing_country_code
 
         avatar = self.avatar
 
@@ -141,7 +149,11 @@ class UserInfo:
 
         server_id = self.server_id
 
-        subscription_plan = self.subscription_plan
+        subscription_plan: None | str | Unset
+        if isinstance(self.subscription_plan, Unset):
+            subscription_plan = UNSET
+        else:
+            subscription_plan = self.subscription_plan
 
         team: dict[str, Any] | None | Unset
         if isinstance(self.team, Unset):
@@ -168,6 +180,8 @@ class UserInfo:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if billing_country_code is not UNSET:
+            field_dict["billing_country_code"] = billing_country_code
         if avatar is not UNSET:
             field_dict["avatar"] = avatar
         if beta_tester is not UNSET:
@@ -236,10 +250,22 @@ class UserInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.connection_data_machine_type_0 import ConnectionDataMachineType0
 
         d = dict(src_dict)
+
+        def _parse_billing_country_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        billing_country_code = _parse_billing_country_code(
+            d.pop("billing_country_code", UNSET)
+        )
+
         avatar = d.pop("avatar", UNSET)
 
         beta_tester = d.pop("beta_tester", UNSET)
@@ -290,7 +316,14 @@ class UserInfo:
 
         server_id = d.pop("server_id", UNSET)
 
-        subscription_plan = d.pop("subscription_plan", UNSET)
+        def _parse_subscription_plan(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        subscription_plan = _parse_subscription_plan(d.pop("subscription_plan", UNSET))
 
         def _parse_team(data: object) -> ConnectionDataMachineType0 | None | Unset:
             if data is None:
@@ -329,6 +362,7 @@ class UserInfo:
         account_id = d.pop("account_id", UNSET)
 
         user_info = cls(
+            billing_country_code=billing_country_code,
             avatar=avatar,
             beta_tester=beta_tester,
             can_access_dedilab=can_access_dedilab,

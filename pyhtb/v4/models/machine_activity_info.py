@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,11 +20,11 @@ class MachineActivityInfo:
     """
     Attributes:
         activity (list[MachineAcitivtyItem] | Unset):
-        server (str | Unset):
+        server (None | str | Unset):
     """
 
     activity: list[MachineAcitivtyItem] | Unset = UNSET
-    server: str | Unset = UNSET
+    server: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,7 +37,11 @@ class MachineActivityInfo:
                 )
                 activity.append(componentsschemas_machine_activity_items_item)
 
-        server = self.server
+        server: None | str | Unset
+        if isinstance(self.server, Unset):
+            server = UNSET
+        else:
+            server = self.server
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -50,7 +54,7 @@ class MachineActivityInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.machine_acitivty_item import MachineAcitivtyItem
 
         d = dict(src_dict)
@@ -67,7 +71,14 @@ class MachineActivityInfo:
 
                 activity.append(componentsschemas_machine_activity_items_item)
 
-        server = d.pop("server", UNSET)
+        def _parse_server(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        server = _parse_server(d.pop("server", UNSET))
 
         machine_activity_info = cls(
             activity=activity,

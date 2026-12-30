@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -26,6 +27,7 @@ class ConnectionCompetitiveEntry:
         location_type_friendly (None | str | Unset):
         assigned_server (ConnectionAssignedServerType0 | None | Unset):
         machine (ConnectionMachine | Unset):
+        available_at (datetime.datetime | Unset):
     """
 
     type_: ConnectionCompetitiveEntryType
@@ -33,6 +35,7 @@ class ConnectionCompetitiveEntry:
     location_type_friendly: None | str | Unset = UNSET
     assigned_server: ConnectionAssignedServerType0 | None | Unset = UNSET
     machine: ConnectionMachine | Unset = UNSET
+    available_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -62,6 +65,10 @@ class ConnectionCompetitiveEntry:
         if not isinstance(self.machine, Unset):
             machine = self.machine.to_dict()
 
+        available_at: str | Unset = UNSET
+        if not isinstance(self.available_at, Unset):
+            available_at = self.available_at.isoformat()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -76,11 +83,13 @@ class ConnectionCompetitiveEntry:
             field_dict["assigned_server"] = assigned_server
         if machine is not UNSET:
             field_dict["machine"] = machine
+        if available_at is not UNSET:
+            field_dict["available_at"] = available_at
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.connection_assigned_server_type_0 import (
             ConnectionAssignedServerType0,
         )
@@ -130,12 +139,20 @@ class ConnectionCompetitiveEntry:
         else:
             machine = ConnectionMachine.from_dict(_machine)
 
+        _available_at = d.pop("available_at", UNSET)
+        available_at: datetime.datetime | Unset
+        if isinstance(_available_at, Unset):
+            available_at = UNSET
+        else:
+            available_at = datetime.datetime.fromisoformat(_available_at)
+
         connection_competitive_entry = cls(
             type_=type_,
             available=available,
             location_type_friendly=location_type_friendly,
             assigned_server=assigned_server,
             machine=machine,
+            available_at=available_at,
         )
 
         connection_competitive_entry.additional_properties = d

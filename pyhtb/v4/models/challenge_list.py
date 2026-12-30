@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,6 +23,7 @@ class ChallengeList:
     """Schema definition for Challenge List
 
     Attributes:
+        has_writeup (bool | Unset):
         auth_user_has_reviewed (bool | Unset):
         avatar (None | str | Unset):
         category_id (int | Unset):  Example: 4.
@@ -34,6 +35,7 @@ class ChallengeList:
         name (str | Unset):  Example: Regularity.
         pinned (bool | Unset):
         play_methods (list[None | str] | None | Unset):
+        predownload (str | Unset): Reference for preparing the download.
         rating (float | None | Unset):  Example: 4.
         rating_count (int | Unset):  Example: 1.
         release_date (datetime.datetime | Unset):  Example: 2024-06-07T20:00:00.000000Z.
@@ -44,6 +46,7 @@ class ChallengeList:
         labels (list[Label] | Unset):
     """
 
+    has_writeup: bool | Unset = UNSET
     auth_user_has_reviewed: bool | Unset = UNSET
     avatar: None | str | Unset = UNSET
     category_id: int | Unset = UNSET
@@ -55,6 +58,7 @@ class ChallengeList:
     name: str | Unset = UNSET
     pinned: bool | Unset = UNSET
     play_methods: list[None | str] | None | Unset = UNSET
+    predownload: str | Unset = UNSET
     rating: float | None | Unset = UNSET
     rating_count: int | Unset = UNSET
     release_date: datetime.datetime | Unset = UNSET
@@ -67,6 +71,8 @@ class ChallengeList:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.challenge_retires_type_0 import ChallengeRetiresType0
+
+        has_writeup = self.has_writeup
 
         auth_user_has_reviewed = self.auth_user_has_reviewed
 
@@ -114,6 +120,8 @@ class ChallengeList:
         else:
             play_methods = self.play_methods
 
+        predownload = self.predownload
+
         rating: float | None | Unset
         if isinstance(self.rating, Unset):
             rating = UNSET
@@ -152,6 +160,8 @@ class ChallengeList:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if has_writeup is not UNSET:
+            field_dict["has_writeup"] = has_writeup
         if auth_user_has_reviewed is not UNSET:
             field_dict["auth_user_has_reviewed"] = auth_user_has_reviewed
         if avatar is not UNSET:
@@ -174,6 +184,8 @@ class ChallengeList:
             field_dict["pinned"] = pinned
         if play_methods is not UNSET:
             field_dict["play_methods"] = play_methods
+        if predownload is not UNSET:
+            field_dict["predownload"] = predownload
         if rating is not UNSET:
             field_dict["rating"] = rating
         if rating_count is not UNSET:
@@ -194,12 +206,14 @@ class ChallengeList:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.challenge_retires_type_0 import ChallengeRetiresType0
         from ..models.difficulty_chart_type_1 import DifficultyChartType1
         from ..models.label import Label
 
         d = dict(src_dict)
+        has_writeup = d.pop("has_writeup", UNSET)
+
         auth_user_has_reviewed = d.pop("auth_user_has_reviewed", UNSET)
 
         def _parse_avatar(data: object) -> None | str | Unset:
@@ -286,6 +300,8 @@ class ChallengeList:
 
         play_methods = _parse_play_methods(d.pop("play_methods", UNSET))
 
+        predownload = d.pop("predownload", UNSET)
+
         def _parse_rating(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -341,6 +357,7 @@ class ChallengeList:
                 labels.append(componentsschemas_label_items_item)
 
         challenge_list = cls(
+            has_writeup=has_writeup,
             auth_user_has_reviewed=auth_user_has_reviewed,
             avatar=avatar,
             category_id=category_id,
@@ -352,6 +369,7 @@ class ChallengeList:
             name=name,
             pinned=pinned,
             play_methods=play_methods,
+            predownload=predownload,
             rating=rating,
             rating_count=rating_count,
             release_date=release_date,

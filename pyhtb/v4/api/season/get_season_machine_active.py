@@ -6,6 +6,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.message import Message
+from ...models.season_active import SeasonActive
 from ...types import Response
 
 
@@ -21,11 +22,21 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Message | None:
+) -> Message | SeasonActive | None:
+    if response.status_code == 200:
+        response_200 = SeasonActive.from_dict(response.json())
+
+        return response_200
+
     if response.status_code == 400:
         response_400 = Message.from_dict(response.json())
 
         return response_400
+
+    if response.status_code == 404:
+        response_404 = Message.from_dict(response.json())
+
+        return response_404
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -35,7 +46,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Message]:
+) -> Response[Message | SeasonActive]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -47,7 +58,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Message]:
+) -> Response[Message | SeasonActive]:
     """Get active machines for the current season
 
      Retrieve active season machines.
@@ -57,7 +68,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Message]
+        Response[Message | SeasonActive]
     """
 
     kwargs = _get_kwargs()
@@ -72,7 +83,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-) -> Message | None:
+) -> Message | SeasonActive | None:
     """Get active machines for the current season
 
      Retrieve active season machines.
@@ -82,7 +93,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Message
+        Message | SeasonActive
     """
 
     return sync_detailed(
@@ -93,7 +104,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Message]:
+) -> Response[Message | SeasonActive]:
     """Get active machines for the current season
 
      Retrieve active season machines.
@@ -103,7 +114,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Message]
+        Response[Message | SeasonActive]
     """
 
     kwargs = _get_kwargs()
@@ -116,7 +127,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-) -> Message | None:
+) -> Message | SeasonActive | None:
     """Get active machines for the current season
 
      Retrieve active season machines.
@@ -126,7 +137,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Message
+        Message | SeasonActive
     """
 
     return (

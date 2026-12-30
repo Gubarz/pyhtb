@@ -39,7 +39,7 @@ classifiers = [
 
 [project.optional-dependencies]
 test = ["pytest>=7.0"]
-codegen = ["openapi-python-client>=0.29.0"]
+codegen = ["openapi-python-client==0.29.0", "ruamel.yaml>=0.18"]
 
 [project.urls]
 Homepage = "https://github.com/Gubarz/pyhtb"

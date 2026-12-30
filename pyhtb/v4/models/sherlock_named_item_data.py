@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,6 +20,10 @@ T = TypeVar("T", bound="SherlockNamedItemData")
 class SherlockNamedItemData:
     """
     Attributes:
+        has_writeup (bool | Unset):
+        experience_points (int | Unset):
+        file_password (None | str | Unset):
+        predownload (str | Unset):
         auth_user_has_reviewed (bool | Unset):
         avatar (str | Unset):  Example: /storage/challenges/cbcb58ac2e496207586df2854b17995f.png.
         avatar_url (str | Unset):  Example:
@@ -31,6 +35,7 @@ class SherlockNamedItemData:
         id (int | Unset):  Example: 565.
         is_todo (bool | Unset):
         name (str | Unset):  Example: Safecracker.
+        mode (None | str | Unset):
         play_methods (list[None | str] | None | Unset):
         rating (float | Unset):  Example: 4.555555555555555.
         rating_count (int | Unset):  Example: 18.
@@ -43,6 +48,10 @@ class SherlockNamedItemData:
         user_can_review (bool | Unset):
     """
 
+    has_writeup: bool | Unset = UNSET
+    experience_points: int | Unset = UNSET
+    file_password: None | str | Unset = UNSET
+    predownload: str | Unset = UNSET
     auth_user_has_reviewed: bool | Unset = UNSET
     avatar: str | Unset = UNSET
     avatar_url: str | Unset = UNSET
@@ -53,6 +62,7 @@ class SherlockNamedItemData:
     id: int | Unset = UNSET
     is_todo: bool | Unset = UNSET
     name: str | Unset = UNSET
+    mode: None | str | Unset = UNSET
     play_methods: list[None | str] | None | Unset = UNSET
     rating: float | Unset = UNSET
     rating_count: int | Unset = UNSET
@@ -66,6 +76,18 @@ class SherlockNamedItemData:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        has_writeup = self.has_writeup
+
+        experience_points = self.experience_points
+
+        file_password: None | str | Unset
+        if isinstance(self.file_password, Unset):
+            file_password = UNSET
+        else:
+            file_password = self.file_password
+
+        predownload = self.predownload
+
         auth_user_has_reviewed = self.auth_user_has_reviewed
 
         avatar = self.avatar
@@ -85,6 +107,12 @@ class SherlockNamedItemData:
         is_todo = self.is_todo
 
         name = self.name
+
+        mode: None | str | Unset
+        if isinstance(self.mode, Unset):
+            mode = UNSET
+        else:
+            mode = self.mode
 
         play_methods: list[None | str] | None | Unset
         if isinstance(self.play_methods, Unset):
@@ -131,6 +159,14 @@ class SherlockNamedItemData:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if has_writeup is not UNSET:
+            field_dict["has_writeup"] = has_writeup
+        if experience_points is not UNSET:
+            field_dict["experience_points"] = experience_points
+        if file_password is not UNSET:
+            field_dict["file_password"] = file_password
+        if predownload is not UNSET:
+            field_dict["predownload"] = predownload
         if auth_user_has_reviewed is not UNSET:
             field_dict["auth_user_has_reviewed"] = auth_user_has_reviewed
         if avatar is not UNSET:
@@ -151,6 +187,8 @@ class SherlockNamedItemData:
             field_dict["isTodo"] = is_todo
         if name is not UNSET:
             field_dict["name"] = name
+        if mode is not UNSET:
+            field_dict["mode"] = mode
         if play_methods is not UNSET:
             field_dict["play_methods"] = play_methods
         if rating is not UNSET:
@@ -175,10 +213,25 @@ class SherlockNamedItemData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.tag import Tag
 
         d = dict(src_dict)
+        has_writeup = d.pop("has_writeup", UNSET)
+
+        experience_points = d.pop("experience_points", UNSET)
+
+        def _parse_file_password(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        file_password = _parse_file_password(d.pop("file_password", UNSET))
+
+        predownload = d.pop("predownload", UNSET)
+
         auth_user_has_reviewed = d.pop("auth_user_has_reviewed", UNSET)
 
         avatar = d.pop("avatar", UNSET)
@@ -198,6 +251,15 @@ class SherlockNamedItemData:
         is_todo = d.pop("isTodo", UNSET)
 
         name = d.pop("name", UNSET)
+
+        def _parse_mode(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        mode = _parse_mode(d.pop("mode", UNSET))
 
         def _parse_play_methods(data: object) -> list[None | str] | None | Unset:
             if data is None:
@@ -270,6 +332,10 @@ class SherlockNamedItemData:
         user_can_review = d.pop("user_can_review", UNSET)
 
         sherlock_named_item_data = cls(
+            has_writeup=has_writeup,
+            experience_points=experience_points,
+            file_password=file_password,
+            predownload=predownload,
             auth_user_has_reviewed=auth_user_has_reviewed,
             avatar=avatar,
             avatar_url=avatar_url,
@@ -280,6 +346,7 @@ class SherlockNamedItemData:
             id=id,
             is_todo=is_todo,
             name=name,
+            mode=mode,
             play_methods=play_methods,
             rating=rating,
             rating_count=rating_count,

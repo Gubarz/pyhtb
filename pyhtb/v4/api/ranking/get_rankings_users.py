@@ -5,16 +5,31 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.get_rankings_users_vip import GetRankingsUsersVip
 from ...models.message import Message
 from ...models.rankings_users_response import RankingsUsersResponse
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
-def _get_kwargs() -> dict[str, Any]:
+def _get_kwargs(
+    *,
+    vip: GetRankingsUsersVip | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    json_vip: int | Unset = UNSET
+    if not isinstance(vip, Unset):
+        json_vip = vip.value
+
+    params["vip"] = json_vip
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/rankings/users",
+        "params": params,
     }
 
     return _kwargs
@@ -53,10 +68,14 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
+    vip: GetRankingsUsersVip | Unset = UNSET,
 ) -> Response[Message | RankingsUsersResponse]:
     """Users
 
      Retrieves information related to /rankings/users
+
+    Args:
+        vip (GetRankingsUsersVip | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -66,7 +85,9 @@ def sync_detailed(
         Response[Message | RankingsUsersResponse]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        vip=vip,
+    )
 
     response = client.get_httpx_client().request(
         **kwargs,
@@ -78,10 +99,14 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
+    vip: GetRankingsUsersVip | Unset = UNSET,
 ) -> Message | RankingsUsersResponse | None:
     """Users
 
      Retrieves information related to /rankings/users
+
+    Args:
+        vip (GetRankingsUsersVip | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -93,16 +118,21 @@ def sync(
 
     return sync_detailed(
         client=client,
+        vip=vip,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
+    vip: GetRankingsUsersVip | Unset = UNSET,
 ) -> Response[Message | RankingsUsersResponse]:
     """Users
 
      Retrieves information related to /rankings/users
+
+    Args:
+        vip (GetRankingsUsersVip | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -112,7 +142,9 @@ async def asyncio_detailed(
         Response[Message | RankingsUsersResponse]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        vip=vip,
+    )
 
     response = await client.get_async_httpx_client().request(**kwargs)
 
@@ -122,10 +154,14 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
+    vip: GetRankingsUsersVip | Unset = UNSET,
 ) -> Message | RankingsUsersResponse | None:
     """Users
 
      Retrieves information related to /rankings/users
+
+    Args:
+        vip (GetRankingsUsersVip | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,5 +174,6 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            vip=vip,
         )
     ).parsed

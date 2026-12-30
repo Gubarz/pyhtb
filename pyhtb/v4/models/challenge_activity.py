@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,6 +17,7 @@ class ChallengeActivity:
     """Schema definition for Challenge Activity
 
     Attributes:
+        avatar_url (None | str | Unset):
         created_at (datetime.datetime | Unset):  Example: 2020-02-07T20:03:28.000000Z.
         date (str | Unset):  Example: February 7th, 2020 10:03 pm.
         date_diff (str | Unset):  Example: 4 years ago.
@@ -26,6 +27,7 @@ class ChallengeActivity:
         user_name (str | Unset):  Example: del_KZx497Ju.
     """
 
+    avatar_url: None | str | Unset = UNSET
     created_at: datetime.datetime | Unset = UNSET
     date: str | Unset = UNSET
     date_diff: str | Unset = UNSET
@@ -36,6 +38,12 @@ class ChallengeActivity:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        avatar_url: None | str | Unset
+        if isinstance(self.avatar_url, Unset):
+            avatar_url = UNSET
+        else:
+            avatar_url = self.avatar_url
+
         created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
@@ -59,6 +67,8 @@ class ChallengeActivity:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if avatar_url is not UNSET:
+            field_dict["avatar_url"] = avatar_url
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if date is not UNSET:
@@ -77,8 +87,18 @@ class ChallengeActivity:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+
+        def _parse_avatar_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        avatar_url = _parse_avatar_url(d.pop("avatar_url", UNSET))
+
         _created_at = d.pop("created_at", UNSET)
         created_at: datetime.datetime | Unset
         if isinstance(_created_at, Unset):
@@ -106,6 +126,7 @@ class ChallengeActivity:
         user_name = d.pop("user_name", UNSET)
 
         challenge_activity = cls(
+            avatar_url=avatar_url,
             created_at=created_at,
             date=date,
             date_diff=date_diff,

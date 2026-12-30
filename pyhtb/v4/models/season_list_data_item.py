@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,6 +16,9 @@ T = TypeVar("T", bound="SeasonListDataItem")
 class SeasonListDataItem:
     """
     Attributes:
+        unique_players (int | Unset):
+        animation (Any | Unset):
+        content_id (str | Unset):
         active (bool | Unset):
         background_image (None | str | Unset):
         end_date (datetime.datetime | Unset):
@@ -33,6 +36,9 @@ class SeasonListDataItem:
         trailer (None | str | Unset):
     """
 
+    unique_players: int | Unset = UNSET
+    animation: Any | Unset = UNSET
+    content_id: str | Unset = UNSET
     active: bool | Unset = UNSET
     background_image: None | str | Unset = UNSET
     end_date: datetime.datetime | Unset = UNSET
@@ -51,6 +57,12 @@ class SeasonListDataItem:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        unique_players = self.unique_players
+
+        animation = self.animation
+
+        content_id = self.content_id
+
         active = self.active
 
         background_image: None | str | Unset
@@ -108,6 +120,12 @@ class SeasonListDataItem:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if unique_players is not UNSET:
+            field_dict["unique_players"] = unique_players
+        if animation is not UNSET:
+            field_dict["animation"] = animation
+        if content_id is not UNSET:
+            field_dict["content_id"] = content_id
         if active is not UNSET:
             field_dict["active"] = active
         if background_image is not UNSET:
@@ -142,8 +160,14 @@ class SeasonListDataItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        unique_players = d.pop("unique_players", UNSET)
+
+        animation = d.pop("animation", UNSET)
+
+        content_id = d.pop("content_id", UNSET)
+
         active = d.pop("active", UNSET)
 
         def _parse_background_image(data: object) -> None | str | Unset:
@@ -220,6 +244,9 @@ class SeasonListDataItem:
         trailer = _parse_trailer(d.pop("trailer", UNSET))
 
         season_list_data_item = cls(
+            unique_players=unique_players,
+            animation=animation,
+            content_id=content_id,
             active=active,
             background_image=background_image,
             end_date=end_date,

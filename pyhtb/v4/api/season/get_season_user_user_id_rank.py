@@ -7,6 +7,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.message import Message
+from ...models.season_user_rank_ranks import SeasonUserRankRanks
 from ...types import Response
 
 
@@ -26,7 +27,12 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Message | None:
+) -> Message | SeasonUserRankRanks | None:
+    if response.status_code == 200:
+        response_200 = SeasonUserRankRanks.from_dict(response.json())
+
+        return response_200
+
     if response.status_code == 400:
         response_400 = Message.from_dict(response.json())
 
@@ -40,7 +46,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Message]:
+) -> Response[Message | SeasonUserRankRanks]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -53,7 +59,7 @@ def sync_detailed(
     user_id: int,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Message]:
+) -> Response[Message | SeasonUserRankRanks]:
     """Get a users rank for all seasons
 
      Retrieve user ranks for seasons.
@@ -66,7 +72,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Message]
+        Response[Message | SeasonUserRankRanks]
     """
 
     kwargs = _get_kwargs(
@@ -84,7 +90,7 @@ def sync(
     user_id: int,
     *,
     client: AuthenticatedClient | Client,
-) -> Message | None:
+) -> Message | SeasonUserRankRanks | None:
     """Get a users rank for all seasons
 
      Retrieve user ranks for seasons.
@@ -97,7 +103,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Message
+        Message | SeasonUserRankRanks
     """
 
     return sync_detailed(
@@ -110,7 +116,7 @@ async def asyncio_detailed(
     user_id: int,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Message]:
+) -> Response[Message | SeasonUserRankRanks]:
     """Get a users rank for all seasons
 
      Retrieve user ranks for seasons.
@@ -123,7 +129,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Message]
+        Response[Message | SeasonUserRankRanks]
     """
 
     kwargs = _get_kwargs(
@@ -139,7 +145,7 @@ async def asyncio(
     user_id: int,
     *,
     client: AuthenticatedClient | Client,
-) -> Message | None:
+) -> Message | SeasonUserRankRanks | None:
     """Get a users rank for all seasons
 
      Retrieve user ranks for seasons.
@@ -152,7 +158,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Message
+        Message | SeasonUserRankRanks
     """
 
     return (

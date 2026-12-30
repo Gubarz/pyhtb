@@ -7,12 +7,13 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.message import Message
 from ...models.spawn_request import SpawnRequest
+from ...models.vm_extend import VMExtend
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    body: SpawnRequest | SpawnRequest | Unset = UNSET,
+    body: SpawnRequest | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -35,7 +36,12 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Message | None:
+) -> Message | VMExtend | None:
+    if response.status_code == 200:
+        response_200 = VMExtend.from_dict(response.json())
+
+        return response_200
+
     if response.status_code == 400:
         response_400 = Message.from_dict(response.json())
 
@@ -49,7 +55,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Message]:
+) -> Response[Message | VMExtend]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -61,8 +67,8 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: SpawnRequest | SpawnRequest | Unset = UNSET,
-) -> Response[Message]:
+    body: SpawnRequest | Unset = UNSET,
+) -> Response[Message | VMExtend]:
     """Extend a machine / SP
 
      Extend the virtual machine.
@@ -76,7 +82,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Message]
+        Response[Message | VMExtend]
     """
 
     kwargs = _get_kwargs(
@@ -93,8 +99,8 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: SpawnRequest | SpawnRequest | Unset = UNSET,
-) -> Message | None:
+    body: SpawnRequest | Unset = UNSET,
+) -> Message | VMExtend | None:
     """Extend a machine / SP
 
      Extend the virtual machine.
@@ -108,7 +114,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Message
+        Message | VMExtend
     """
 
     return sync_detailed(
@@ -120,8 +126,8 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: SpawnRequest | SpawnRequest | Unset = UNSET,
-) -> Response[Message]:
+    body: SpawnRequest | Unset = UNSET,
+) -> Response[Message | VMExtend]:
     """Extend a machine / SP
 
      Extend the virtual machine.
@@ -135,7 +141,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Message]
+        Response[Message | VMExtend]
     """
 
     kwargs = _get_kwargs(
@@ -150,8 +156,8 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: SpawnRequest | SpawnRequest | Unset = UNSET,
-) -> Message | None:
+    body: SpawnRequest | Unset = UNSET,
+) -> Message | VMExtend | None:
     """Extend a machine / SP
 
      Extend the virtual machine.
@@ -165,7 +171,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Message
+        Message | VMExtend
     """
 
     return (

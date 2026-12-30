@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,6 +16,7 @@ T = TypeVar("T", bound="SeasonMachinesDataItem")
 class SeasonMachinesDataItem:
     """
     Attributes:
+        content_id (str | Unset):
         user_points (int | Unset):
         active (bool | Unset):
         avatar (str | Unset):
@@ -38,6 +39,7 @@ class SeasonMachinesDataItem:
         root_blood_points (int | Unset):
     """
 
+    content_id: str | Unset = UNSET
     user_points: int | Unset = UNSET
     active: bool | Unset = UNSET
     avatar: str | Unset = UNSET
@@ -61,6 +63,8 @@ class SeasonMachinesDataItem:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        content_id = self.content_id
+
         user_points = self.user_points
 
         active = self.active
@@ -106,6 +110,8 @@ class SeasonMachinesDataItem:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if content_id is not UNSET:
+            field_dict["content_id"] = content_id
         if user_points is not UNSET:
             field_dict["user_points"] = user_points
         if active is not UNSET:
@@ -150,8 +156,10 @@ class SeasonMachinesDataItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        content_id = d.pop("content_id", UNSET)
+
         user_points = d.pop("user_points", UNSET)
 
         active = d.pop("active", UNSET)
@@ -198,6 +206,7 @@ class SeasonMachinesDataItem:
         root_blood_points = d.pop("root_blood_points", UNSET)
 
         season_machines_data_item = cls(
+            content_id=content_id,
             user_points=user_points,
             active=active,
             avatar=avatar,

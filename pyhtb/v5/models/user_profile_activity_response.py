@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -51,30 +51,23 @@ class UserProfileActivityResponse:
         data = []
         for componentsschemas_user_profile_activity_data_item_data in self.data:
             componentsschemas_user_profile_activity_data_item: dict[str, Any]
-            if isinstance(
-                componentsschemas_user_profile_activity_data_item_data,
-                UserProfileActivityFortress,
-            ):
-                componentsschemas_user_profile_activity_data_item = (
-                    componentsschemas_user_profile_activity_data_item_data.to_dict()
+            if (
+                isinstance(
+                    componentsschemas_user_profile_activity_data_item_data,
+                    UserProfileActivityFortress,
                 )
-            elif isinstance(
-                componentsschemas_user_profile_activity_data_item_data,
-                UserProfileActivityMachineOwn,
-            ):
-                componentsschemas_user_profile_activity_data_item = (
-                    componentsschemas_user_profile_activity_data_item_data.to_dict()
+                or isinstance(
+                    componentsschemas_user_profile_activity_data_item_data,
+                    UserProfileActivityMachineOwn,
                 )
-            elif isinstance(
-                componentsschemas_user_profile_activity_data_item_data,
-                UserProfileActivityChallenge,
-            ):
-                componentsschemas_user_profile_activity_data_item = (
-                    componentsschemas_user_profile_activity_data_item_data.to_dict()
+                or isinstance(
+                    componentsschemas_user_profile_activity_data_item_data,
+                    UserProfileActivityChallenge,
                 )
-            elif isinstance(
-                componentsschemas_user_profile_activity_data_item_data,
-                UserProfileActivitySherlock,
+                or isinstance(
+                    componentsschemas_user_profile_activity_data_item_data,
+                    UserProfileActivitySherlock,
+                )
             ):
                 componentsschemas_user_profile_activity_data_item = (
                     componentsschemas_user_profile_activity_data_item_data.to_dict()
@@ -100,7 +93,7 @@ class UserProfileActivityResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.meta_alt import MetaAlt
         from ..models.user_profile_activity_challenge import (
             UserProfileActivityChallenge,

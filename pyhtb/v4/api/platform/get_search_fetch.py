@@ -1,3 +1,4 @@
+import json
 from http import HTTPStatus
 from typing import Any
 
@@ -28,7 +29,8 @@ def _get_kwargs(
             tags_item = tags_item_data.value
             json_tags.append(tags_item)
 
-    params["tags"] = json_tags
+    if not isinstance(json_tags, Unset):
+        params["tags"] = json.dumps(json_tags)
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 

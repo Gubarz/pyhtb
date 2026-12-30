@@ -1,43 +1,45 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="UserDashboardTrack")
 
 
 @_attrs_define
 class UserDashboardTrack:
-    """Summary information for track cards surfaced on dashboard views.
+    """Dashboard track.
 
     Attributes:
-        avatar (str): Relative asset path for the track image.
-        avatar_url (str): Absolute URL for the track image.
-        url (str): Relative link to the track landing page.
-        difficulty (str): Difficulty level assigned to the track.
-        like_count (int): Number of likes.
-        progress (int): Completion percentage inside the track.
-        tasks_completed (int): Number of completed tasks.
-        tasks_total (int): Total number of tasks.
-        id (int): Track identifier.
-        name (str): Track display name.
-        type_ (str): Resource type label (e.g., Track).
+        avatar (str | Unset): Relative asset path for the track image.
+        avatar_url (str | Unset): Absolute URL for the track image.
+        difficulty (str | Unset): Difficulty level assigned to the track.
+        id (int | Unset): Track identifier.
+        like_count (int | Unset): Number of likes.
+        name (str | Unset): Track display name.
+        progress (int | Unset): Completion percentage inside the track.
+        tasks_completed (int | Unset): Number of completed tasks.
+        tasks_total (int | Unset): Total number of tasks.
+        type_ (str | Unset):
+        url (str | Unset): Relative link to the track landing page.
     """
 
-    avatar: str
-    avatar_url: str
-    url: str
-    difficulty: str
-    like_count: int
-    progress: int
-    tasks_completed: int
-    tasks_total: int
-    id: int
-    name: str
-    type_: str
+    avatar: str | Unset = UNSET
+    avatar_url: str | Unset = UNSET
+    difficulty: str | Unset = UNSET
+    id: int | Unset = UNSET
+    like_count: int | Unset = UNSET
+    name: str | Unset = UNSET
+    progress: int | Unset = UNSET
+    tasks_completed: int | Unset = UNSET
+    tasks_total: int | Unset = UNSET
+    type_: str | Unset = UNSET
+    url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,11 +47,13 @@ class UserDashboardTrack:
 
         avatar_url = self.avatar_url
 
-        url = self.url
-
         difficulty = self.difficulty
 
+        id = self.id
+
         like_count = self.like_count
+
+        name = self.name
 
         progress = self.progress
 
@@ -57,69 +61,75 @@ class UserDashboardTrack:
 
         tasks_total = self.tasks_total
 
-        id = self.id
-
-        name = self.name
-
         type_ = self.type_
+
+        url = self.url
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "avatar": avatar,
-                "avatarUrl": avatar_url,
-                "url": url,
-                "difficulty": difficulty,
-                "likeCount": like_count,
-                "progress": progress,
-                "tasksCompleted": tasks_completed,
-                "tasksTotal": tasks_total,
-                "id": id,
-                "name": name,
-                "type": type_,
-            }
-        )
+        field_dict.update({})
+        if avatar is not UNSET:
+            field_dict["avatar"] = avatar
+        if avatar_url is not UNSET:
+            field_dict["avatarUrl"] = avatar_url
+        if difficulty is not UNSET:
+            field_dict["difficulty"] = difficulty
+        if id is not UNSET:
+            field_dict["id"] = id
+        if like_count is not UNSET:
+            field_dict["likeCount"] = like_count
+        if name is not UNSET:
+            field_dict["name"] = name
+        if progress is not UNSET:
+            field_dict["progress"] = progress
+        if tasks_completed is not UNSET:
+            field_dict["tasksCompleted"] = tasks_completed
+        if tasks_total is not UNSET:
+            field_dict["tasksTotal"] = tasks_total
+        if type_ is not UNSET:
+            field_dict["type"] = type_
+        if url is not UNSET:
+            field_dict["url"] = url
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        avatar = d.pop("avatar")
+        avatar = d.pop("avatar", UNSET)
 
-        avatar_url = d.pop("avatarUrl")
+        avatar_url = d.pop("avatarUrl", UNSET)
 
-        url = d.pop("url")
+        difficulty = d.pop("difficulty", UNSET)
 
-        difficulty = d.pop("difficulty")
+        id = d.pop("id", UNSET)
 
-        like_count = d.pop("likeCount")
+        like_count = d.pop("likeCount", UNSET)
 
-        progress = d.pop("progress")
+        name = d.pop("name", UNSET)
 
-        tasks_completed = d.pop("tasksCompleted")
+        progress = d.pop("progress", UNSET)
 
-        tasks_total = d.pop("tasksTotal")
+        tasks_completed = d.pop("tasksCompleted", UNSET)
 
-        id = d.pop("id")
+        tasks_total = d.pop("tasksTotal", UNSET)
 
-        name = d.pop("name")
+        type_ = d.pop("type", UNSET)
 
-        type_ = d.pop("type")
+        url = d.pop("url", UNSET)
 
         user_dashboard_track = cls(
             avatar=avatar,
             avatar_url=avatar_url,
-            url=url,
             difficulty=difficulty,
+            id=id,
             like_count=like_count,
+            name=name,
             progress=progress,
             tasks_completed=tasks_completed,
             tasks_total=tasks_total,
-            id=id,
-            name=name,
             type_=type_,
+            url=url,
         )
 
         user_dashboard_track.additional_properties = d

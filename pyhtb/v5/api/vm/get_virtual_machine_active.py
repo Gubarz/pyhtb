@@ -56,7 +56,7 @@ def sync_detailed(
 ) -> Response[GenericErrorResponse | VirtualMachineActiveResponse]:
     """Get Active Virtual Machine
 
-     Virtual Machine Active
+     Returns the active virtual machine, or info: null when no VM is active.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -81,7 +81,7 @@ def sync(
 ) -> GenericErrorResponse | VirtualMachineActiveResponse | None:
     """Get Active Virtual Machine
 
-     Virtual Machine Active
+     Returns the active virtual machine, or info: null when no VM is active.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -102,7 +102,7 @@ async def asyncio_detailed(
 ) -> Response[GenericErrorResponse | VirtualMachineActiveResponse]:
     """Get Active Virtual Machine
 
-     Virtual Machine Active
+     Returns the active virtual machine, or info: null when no VM is active.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -125,7 +125,7 @@ async def asyncio(
 ) -> GenericErrorResponse | VirtualMachineActiveResponse | None:
     """Get Active Virtual Machine
 
-     Virtual Machine Active
+     Returns the active virtual machine, or info: null when no VM is active.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

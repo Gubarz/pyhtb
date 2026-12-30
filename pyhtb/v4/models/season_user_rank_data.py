@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.flags_to_next_rank_type_0 import FlagsToNextRankType0
-    from ..models.next_rank import NextRank
+    from ..models.next_rank_type_0 import NextRankType0
     from ..models.season_user_rank_data_total_season_flags import (
         SeasonUserRankDataTotalSeasonFlags,
     )
@@ -23,13 +23,13 @@ T = TypeVar("T", bound="SeasonUserRankData")
 class SeasonUserRankData:
     """
     Attributes:
-        flags_to_next_rank (FlagsToNextRankType0 | list[Any] | Unset):
+        flags_to_next_rank (FlagsToNextRankType0 | list[Any] | None | Unset):
         league (str | Unset):
         rank (int | Unset):
         rank_suffix (str | Unset):
         total_ranks (int | Unset):
         total_season_points (int | Unset):
-        next_rank (NextRank | Unset):
+        next_rank (NextRankType0 | None | Unset):
         root_owns (int | Unset):
         root_bloods (int | Unset):
         user_owns (int | Unset):
@@ -39,13 +39,13 @@ class SeasonUserRankData:
         season_content_id (str | Unset):
     """
 
-    flags_to_next_rank: FlagsToNextRankType0 | list[Any] | Unset = UNSET
+    flags_to_next_rank: FlagsToNextRankType0 | list[Any] | None | Unset = UNSET
     league: str | Unset = UNSET
     rank: int | Unset = UNSET
     rank_suffix: str | Unset = UNSET
     total_ranks: int | Unset = UNSET
     total_season_points: int | Unset = UNSET
-    next_rank: NextRank | Unset = UNSET
+    next_rank: NextRankType0 | None | Unset = UNSET
     root_owns: int | Unset = UNSET
     root_bloods: int | Unset = UNSET
     user_owns: int | Unset = UNSET
@@ -57,12 +57,16 @@ class SeasonUserRankData:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.flags_to_next_rank_type_0 import FlagsToNextRankType0
+        from ..models.next_rank_type_0 import NextRankType0
 
-        flags_to_next_rank: dict[str, Any] | list[Any] | Unset
+        flags_to_next_rank: dict[str, Any] | list[Any] | None | Unset
         if isinstance(self.flags_to_next_rank, Unset):
             flags_to_next_rank = UNSET
         elif isinstance(self.flags_to_next_rank, FlagsToNextRankType0):
             flags_to_next_rank = self.flags_to_next_rank.to_dict()
+        elif isinstance(self.flags_to_next_rank, list):
+            flags_to_next_rank = self.flags_to_next_rank
+
         else:
             flags_to_next_rank = self.flags_to_next_rank
 
@@ -76,9 +80,13 @@ class SeasonUserRankData:
 
         total_season_points = self.total_season_points
 
-        next_rank: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.next_rank, Unset):
+        next_rank: dict[str, Any] | None | Unset
+        if isinstance(self.next_rank, Unset):
+            next_rank = UNSET
+        elif isinstance(self.next_rank, NextRankType0):
             next_rank = self.next_rank.to_dict()
+        else:
+            next_rank = self.next_rank
 
         root_owns = self.root_owns
 
@@ -131,9 +139,9 @@ class SeasonUserRankData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.flags_to_next_rank_type_0 import FlagsToNextRankType0
-        from ..models.next_rank import NextRank
+        from ..models.next_rank_type_0 import NextRankType0
         from ..models.season_user_rank_data_total_season_flags import (
             SeasonUserRankDataTotalSeasonFlags,
         )
@@ -142,7 +150,9 @@ class SeasonUserRankData:
 
         def _parse_flags_to_next_rank(
             data: object,
-        ) -> FlagsToNextRankType0 | list[Any] | Unset:
+        ) -> FlagsToNextRankType0 | list[Any] | None | Unset:
+            if data is None:
+                return data
             if isinstance(data, Unset):
                 return data
             try:
@@ -155,11 +165,15 @@ class SeasonUserRankData:
                 return componentsschemas_flags_to_next_rank_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            if not isinstance(data, list):
-                raise TypeError()
-            componentsschemas_flags_to_next_rank_type_1 = cast(list[Any], data)
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                componentsschemas_flags_to_next_rank_type_1 = cast(list[Any], data)
 
-            return componentsschemas_flags_to_next_rank_type_1
+                return componentsschemas_flags_to_next_rank_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(FlagsToNextRankType0 | list[Any] | None | Unset, data)
 
         flags_to_next_rank = _parse_flags_to_next_rank(
             d.pop("flags_to_next_rank", UNSET)
@@ -175,12 +189,22 @@ class SeasonUserRankData:
 
         total_season_points = d.pop("total_season_points", UNSET)
 
-        _next_rank = d.pop("next_rank", UNSET)
-        next_rank: NextRank | Unset
-        if isinstance(_next_rank, Unset):
-            next_rank = UNSET
-        else:
-            next_rank = NextRank.from_dict(_next_rank)
+        def _parse_next_rank(data: object) -> NextRankType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_next_rank_type_0 = NextRankType0.from_dict(data)
+
+                return componentsschemas_next_rank_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(NextRankType0 | None | Unset, data)
+
+        next_rank = _parse_next_rank(d.pop("next_rank", UNSET))
 
         root_owns = d.pop("root_owns", UNSET)
 

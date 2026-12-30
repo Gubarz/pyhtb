@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -32,7 +32,7 @@ class TeamActivityItem:
         challenge_category (str | Unset):
         flag_title (str | Unset):
         machine_avatar (str | Unset):  Example: /storage/avatars/0d6275efbd5e48fcdc96e61b9724ae5e_thumb.png.
-        avatar_url (str | Unset):
+        avatar_url (None | str | Unset):
     """
 
     date: datetime.datetime
@@ -47,7 +47,7 @@ class TeamActivityItem:
     challenge_category: str | Unset = UNSET
     flag_title: str | Unset = UNSET
     machine_avatar: str | Unset = UNSET
-    avatar_url: str | Unset = UNSET
+    avatar_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -75,7 +75,11 @@ class TeamActivityItem:
 
         machine_avatar = self.machine_avatar
 
-        avatar_url = self.avatar_url
+        avatar_url: None | str | Unset
+        if isinstance(self.avatar_url, Unset):
+            avatar_url = UNSET
+        else:
+            avatar_url = self.avatar_url
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -104,7 +108,7 @@ class TeamActivityItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.team_activity_user import TeamActivityUser
 
         d = dict(src_dict)
@@ -132,7 +136,14 @@ class TeamActivityItem:
 
         machine_avatar = d.pop("machine_avatar", UNSET)
 
-        avatar_url = d.pop("avatar_url", UNSET)
+        def _parse_avatar_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        avatar_url = _parse_avatar_url(d.pop("avatar_url", UNSET))
 
         team_activity_item = cls(
             date=date,

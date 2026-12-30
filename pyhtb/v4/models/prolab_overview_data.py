@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -35,7 +35,7 @@ class ProlabOverviewData:
         pro_flags_count (int | Unset):  Example: 22.
         pro_machines_count (int | Unset):  Example: 15.
         skill_level (str | Unset):  Example: INTERMEDIATE.
-        social_links (SocialLinks | Unset): Schema definition for Social Links
+        social_links (list[Any] | SocialLinks | Unset): Community links for the lab. An empty array indicates no links.
         state (str | Unset):
         user_eligible_to_play (bool | Unset):
         version (str | Unset):  Example: 1.3.
@@ -55,7 +55,7 @@ class ProlabOverviewData:
     pro_flags_count: int | Unset = UNSET
     pro_machines_count: int | Unset = UNSET
     skill_level: str | Unset = UNSET
-    social_links: SocialLinks | Unset = UNSET
+    social_links: list[Any] | SocialLinks | Unset = UNSET
     state: str | Unset = UNSET
     user_eligible_to_play: bool | Unset = UNSET
     version: str | Unset = UNSET
@@ -63,6 +63,8 @@ class ProlabOverviewData:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.social_links import SocialLinks
+
         content_id = self.content_id
 
         designated_level: dict[str, Any] | Unset = UNSET
@@ -106,9 +108,13 @@ class ProlabOverviewData:
 
         skill_level = self.skill_level
 
-        social_links: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.social_links, Unset):
+        social_links: dict[str, Any] | list[Any] | Unset
+        if isinstance(self.social_links, Unset):
+            social_links = UNSET
+        elif isinstance(self.social_links, SocialLinks):
             social_links = self.social_links.to_dict()
+        else:
+            social_links = self.social_links
 
         state = self.state
 
@@ -161,7 +167,7 @@ class ProlabOverviewData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.designated_level import DesignatedLevel
         from ..models.lab_master import LabMaster
         from ..models.social_links import SocialLinks
@@ -223,12 +229,24 @@ class ProlabOverviewData:
 
         skill_level = d.pop("skill_level", UNSET)
 
-        _social_links = d.pop("social_links", UNSET)
-        social_links: SocialLinks | Unset
-        if isinstance(_social_links, Unset):
-            social_links = UNSET
-        else:
-            social_links = SocialLinks.from_dict(_social_links)
+        def _parse_social_links(data: object) -> list[Any] | SocialLinks | Unset:
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                social_links_type_0 = SocialLinks.from_dict(data)
+
+                return social_links_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, list):
+                raise TypeError()
+            social_links_type_1 = cast(list[Any], data)
+
+            return social_links_type_1
+
+        social_links = _parse_social_links(d.pop("social_links", UNSET))
 
         state = d.pop("state", UNSET)
 

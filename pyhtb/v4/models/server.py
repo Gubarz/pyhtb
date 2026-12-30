@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,6 +16,7 @@ class Server:
     """Schema definition for Server
 
     Attributes:
+        name (str | Unset):
         current_clients (int | Unset):  Example: 85.
         friendly_name (str | Unset):  Example: US VIP+ 1.
         full (bool | Unset):
@@ -23,6 +24,7 @@ class Server:
         location (str | Unset):  Example: US.
     """
 
+    name: str | Unset = UNSET
     current_clients: int | Unset = UNSET
     friendly_name: str | Unset = UNSET
     full: bool | Unset = UNSET
@@ -31,6 +33,8 @@ class Server:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        name = self.name
+
         current_clients = self.current_clients
 
         friendly_name = self.friendly_name
@@ -44,6 +48,8 @@ class Server:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if name is not UNSET:
+            field_dict["name"] = name
         if current_clients is not UNSET:
             field_dict["current_clients"] = current_clients
         if friendly_name is not UNSET:
@@ -58,8 +64,10 @@ class Server:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        name = d.pop("name", UNSET)
+
         current_clients = d.pop("current_clients", UNSET)
 
         friendly_name = d.pop("friendly_name", UNSET)
@@ -71,6 +79,7 @@ class Server:
         location = d.pop("location", UNSET)
 
         server = cls(
+            name=name,
             current_clients=current_clients,
             friendly_name=friendly_name,
             full=full,

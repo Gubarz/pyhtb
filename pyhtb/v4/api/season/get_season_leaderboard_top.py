@@ -9,25 +9,23 @@ from ...client import AuthenticatedClient, Client
 from ...models.get_season_leaderboard_top_leaderboard import (
     GetSeasonLeaderboardTopLeaderboard,
 )
-from ...models.get_season_leaderboard_top_period import GetSeasonLeaderboardTopPeriod
 from ...models.message import Message
 from ...models.season_players_leaderboard_top_response import (
     SeasonPlayersLeaderboardTopResponse,
 )
-from ...types import UNSET, Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     leaderboard: GetSeasonLeaderboardTopLeaderboard,
     season_id: int,
     *,
-    period: GetSeasonLeaderboardTopPeriod = GetSeasonLeaderboardTopPeriod.VALUE_4,
+    number: int | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    json_period = period.value
-    params["period"] = json_period
+    params["number"] = number
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -78,7 +76,7 @@ def sync_detailed(
     season_id: int,
     *,
     client: AuthenticatedClient | Client,
-    period: GetSeasonLeaderboardTopPeriod = GetSeasonLeaderboardTopPeriod.VALUE_4,
+    number: int | Unset = UNSET,
 ) -> Response[Message | SeasonPlayersLeaderboardTopResponse]:
     """Season Leaderboard Top
 
@@ -87,7 +85,7 @@ def sync_detailed(
     Args:
         leaderboard (GetSeasonLeaderboardTopLeaderboard):
         season_id (int):
-        period (GetSeasonLeaderboardTopPeriod):  Default: GetSeasonLeaderboardTopPeriod.VALUE_4.
+        number (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -100,7 +98,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         leaderboard=leaderboard,
         season_id=season_id,
-        period=period,
+        number=number,
     )
 
     response = client.get_httpx_client().request(
@@ -115,7 +113,7 @@ def sync(
     season_id: int,
     *,
     client: AuthenticatedClient | Client,
-    period: GetSeasonLeaderboardTopPeriod = GetSeasonLeaderboardTopPeriod.VALUE_4,
+    number: int | Unset = UNSET,
 ) -> Message | SeasonPlayersLeaderboardTopResponse | None:
     """Season Leaderboard Top
 
@@ -124,7 +122,7 @@ def sync(
     Args:
         leaderboard (GetSeasonLeaderboardTopLeaderboard):
         season_id (int):
-        period (GetSeasonLeaderboardTopPeriod):  Default: GetSeasonLeaderboardTopPeriod.VALUE_4.
+        number (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,7 +136,7 @@ def sync(
         leaderboard=leaderboard,
         season_id=season_id,
         client=client,
-        period=period,
+        number=number,
     ).parsed
 
 
@@ -147,7 +145,7 @@ async def asyncio_detailed(
     season_id: int,
     *,
     client: AuthenticatedClient | Client,
-    period: GetSeasonLeaderboardTopPeriod = GetSeasonLeaderboardTopPeriod.VALUE_4,
+    number: int | Unset = UNSET,
 ) -> Response[Message | SeasonPlayersLeaderboardTopResponse]:
     """Season Leaderboard Top
 
@@ -156,7 +154,7 @@ async def asyncio_detailed(
     Args:
         leaderboard (GetSeasonLeaderboardTopLeaderboard):
         season_id (int):
-        period (GetSeasonLeaderboardTopPeriod):  Default: GetSeasonLeaderboardTopPeriod.VALUE_4.
+        number (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -169,7 +167,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         leaderboard=leaderboard,
         season_id=season_id,
-        period=period,
+        number=number,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -182,7 +180,7 @@ async def asyncio(
     season_id: int,
     *,
     client: AuthenticatedClient | Client,
-    period: GetSeasonLeaderboardTopPeriod = GetSeasonLeaderboardTopPeriod.VALUE_4,
+    number: int | Unset = UNSET,
 ) -> Message | SeasonPlayersLeaderboardTopResponse | None:
     """Season Leaderboard Top
 
@@ -191,7 +189,7 @@ async def asyncio(
     Args:
         leaderboard (GetSeasonLeaderboardTopLeaderboard):
         season_id (int):
-        period (GetSeasonLeaderboardTopPeriod):  Default: GetSeasonLeaderboardTopPeriod.VALUE_4.
+        number (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -206,6 +204,6 @@ async def asyncio(
             leaderboard=leaderboard,
             season_id=season_id,
             client=client,
-            period=period,
+            number=number,
         )
     ).parsed

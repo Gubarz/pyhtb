@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,6 +10,8 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.review_user import ReviewUser
+    from ..models.user_achievement_challenge import UserAchievementChallenge
+    from ..models.user_achievement_data import UserAchievementData
     from ..models.user_achievement_machine_type_user import (
         UserAchievementMachineTypeUser,
     )
@@ -26,11 +28,15 @@ class UserAchievementTargetTypeUserIdTargetIdResponse:
     """Schema definition for User Achievement Target Type User Id Target
 
     Attributes:
+        data (UserAchievementData | Unset):
+        challenge (UserAchievementChallenge | Unset):
         machine (UserAchievementMachineTypeUser | Unset):
         own (UserAchievementTarTypeUserOwn | Unset):
         user (None | ReviewUser | Unset):
     """
 
+    data: UserAchievementData | Unset = UNSET
+    challenge: UserAchievementChallenge | Unset = UNSET
     machine: UserAchievementMachineTypeUser | Unset = UNSET
     own: UserAchievementTarTypeUserOwn | Unset = UNSET
     user: None | ReviewUser | Unset = UNSET
@@ -38,6 +44,14 @@ class UserAchievementTargetTypeUserIdTargetIdResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.review_user import ReviewUser
+
+        data: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.data, Unset):
+            data = self.data.to_dict()
+
+        challenge: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.challenge, Unset):
+            challenge = self.challenge.to_dict()
 
         machine: dict[str, Any] | Unset = UNSET
         if not isinstance(self.machine, Unset):
@@ -58,6 +72,10 @@ class UserAchievementTargetTypeUserIdTargetIdResponse:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if data is not UNSET:
+            field_dict["data"] = data
+        if challenge is not UNSET:
+            field_dict["challenge"] = challenge
         if machine is not UNSET:
             field_dict["machine"] = machine
         if own is not UNSET:
@@ -68,8 +86,10 @@ class UserAchievementTargetTypeUserIdTargetIdResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.review_user import ReviewUser
+        from ..models.user_achievement_challenge import UserAchievementChallenge
+        from ..models.user_achievement_data import UserAchievementData
         from ..models.user_achievement_machine_type_user import (
             UserAchievementMachineTypeUser,
         )
@@ -78,6 +98,20 @@ class UserAchievementTargetTypeUserIdTargetIdResponse:
         )
 
         d = dict(src_dict)
+        _data = d.pop("data", UNSET)
+        data: UserAchievementData | Unset
+        if isinstance(_data, Unset):
+            data = UNSET
+        else:
+            data = UserAchievementData.from_dict(_data)
+
+        _challenge = d.pop("challenge", UNSET)
+        challenge: UserAchievementChallenge | Unset
+        if isinstance(_challenge, Unset):
+            challenge = UNSET
+        else:
+            challenge = UserAchievementChallenge.from_dict(_challenge)
+
         _machine = d.pop("machine", UNSET)
         machine: UserAchievementMachineTypeUser | Unset
         if isinstance(_machine, Unset):
@@ -110,6 +144,8 @@ class UserAchievementTargetTypeUserIdTargetIdResponse:
         user = _parse_user(d.pop("user", UNSET))
 
         user_achievement_target_type_user_id_target_id_response = cls(
+            data=data,
+            challenge=challenge,
             machine=machine,
             own=own,
             user=user,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,29 +21,33 @@ class Meta:
 
     Attributes:
         current_page (int | Unset):  Example: 1.
-        from_ (int | Unset):  Example: 1.
+        from_ (int | None | Unset):  Example: 1.
         last_page (int | Unset):  Example: 11.
         links (list[PaginationLink] | Unset):
         path (str | Unset):  Example: https://labs.hackthebox.com/api/v4/prolab/1/reviews.
         per_page (int | Unset):  Example: 15.
-        to (int | Unset):  Example: 15.
+        to (int | None | Unset):  Example: 15.
         total (int | Unset):  Example: 162.
     """
 
     current_page: int | Unset = UNSET
-    from_: int | Unset = UNSET
+    from_: int | None | Unset = UNSET
     last_page: int | Unset = UNSET
     links: list[PaginationLink] | Unset = UNSET
     path: str | Unset = UNSET
     per_page: int | Unset = UNSET
-    to: int | Unset = UNSET
+    to: int | None | Unset = UNSET
     total: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         current_page = self.current_page
 
-        from_ = self.from_
+        from_: int | None | Unset
+        if isinstance(self.from_, Unset):
+            from_ = UNSET
+        else:
+            from_ = self.from_
 
         last_page = self.last_page
 
@@ -60,7 +64,11 @@ class Meta:
 
         per_page = self.per_page
 
-        to = self.to
+        to: int | None | Unset
+        if isinstance(self.to, Unset):
+            to = UNSET
+        else:
+            to = self.to
 
         total = self.total
 
@@ -87,13 +95,20 @@ class Meta:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pagination_link import PaginationLink
 
         d = dict(src_dict)
         current_page = d.pop("current_page", UNSET)
 
-        from_ = d.pop("from", UNSET)
+        def _parse_from_(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        from_ = _parse_from_(d.pop("from", UNSET))
 
         last_page = d.pop("last_page", UNSET)
 
@@ -112,7 +127,14 @@ class Meta:
 
         per_page = d.pop("per_page", UNSET)
 
-        to = d.pop("to", UNSET)
+        def _parse_to(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        to = _parse_to(d.pop("to", UNSET))
 
         total = d.pop("total", UNSET)
 

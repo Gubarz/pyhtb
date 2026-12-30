@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -25,6 +25,11 @@ class MachineProfileInfo:
     """Schema definition for Machine Profile Info
 
     Attributes:
+        has_writeup (bool | Unset):
+        file_name (None | str | Unset):
+        file_password (None | str | Unset):
+        file_size (None | str | Unset):
+        play_methods (list[None | str] | None | Unset):
         academy_modules (list[AcademyModule] | None | Unset):
         active (bool | Unset):
         auth_user_first_root_time (None | str | Unset):  Example: 18H 6M 57S.
@@ -46,6 +51,7 @@ class MachineProfileInfo:
         is_guided_enabled (bool | Unset):
         is_todo (bool | Unset):
         machine_mode (None | str | Unset):  Example: seasonal.
+        mode (None | str | Unset):
         maker (Maker | None | Unset): Schema definition for Maker
         maker2 (Maker | None | Unset): Schema definition for Maker
         name (str | Unset):  Example: SolarLab.
@@ -78,6 +84,11 @@ class MachineProfileInfo:
         experience_points (int | Unset):
     """
 
+    has_writeup: bool | Unset = UNSET
+    file_name: None | str | Unset = UNSET
+    file_password: None | str | Unset = UNSET
+    file_size: None | str | Unset = UNSET
+    play_methods: list[None | str] | None | Unset = UNSET
     academy_modules: list[AcademyModule] | None | Unset = UNSET
     active: bool | Unset = UNSET
     auth_user_first_root_time: None | str | Unset = UNSET
@@ -99,6 +110,7 @@ class MachineProfileInfo:
     is_guided_enabled: bool | Unset = UNSET
     is_todo: bool | Unset = UNSET
     machine_mode: None | str | Unset = UNSET
+    mode: None | str | Unset = UNSET
     maker: Maker | None | Unset = UNSET
     maker2: Maker | None | Unset = UNSET
     name: str | Unset = UNSET
@@ -133,6 +145,41 @@ class MachineProfileInfo:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.maker import Maker
+
+        has_writeup = self.has_writeup
+
+        file_name: None | str | Unset
+        if isinstance(self.file_name, Unset):
+            file_name = UNSET
+        else:
+            file_name = self.file_name
+
+        file_password: None | str | Unset
+        if isinstance(self.file_password, Unset):
+            file_password = UNSET
+        else:
+            file_password = self.file_password
+
+        file_size: None | str | Unset
+        if isinstance(self.file_size, Unset):
+            file_size = UNSET
+        else:
+            file_size = self.file_size
+
+        play_methods: list[None | str] | None | Unset
+        if isinstance(self.play_methods, Unset):
+            play_methods = UNSET
+        elif isinstance(self.play_methods, list):
+            play_methods = []
+            for componentsschemas_string_array_type_0_item_data in self.play_methods:
+                componentsschemas_string_array_type_0_item: None | str
+                componentsschemas_string_array_type_0_item = (
+                    componentsschemas_string_array_type_0_item_data
+                )
+                play_methods.append(componentsschemas_string_array_type_0_item)
+
+        else:
+            play_methods = self.play_methods
 
         academy_modules: list[dict[str, Any]] | None | Unset
         if isinstance(self.academy_modules, Unset):
@@ -218,6 +265,12 @@ class MachineProfileInfo:
             machine_mode = UNSET
         else:
             machine_mode = self.machine_mode
+
+        mode: None | str | Unset
+        if isinstance(self.mode, Unset):
+            mode = UNSET
+        else:
+            mode = self.mode
 
         maker: dict[str, Any] | None | Unset
         if isinstance(self.maker, Unset):
@@ -322,6 +375,16 @@ class MachineProfileInfo:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if has_writeup is not UNSET:
+            field_dict["hasWriteup"] = has_writeup
+        if file_name is not UNSET:
+            field_dict["fileName"] = file_name
+        if file_password is not UNSET:
+            field_dict["filePassword"] = file_password
+        if file_size is not UNSET:
+            field_dict["fileSize"] = file_size
+        if play_methods is not UNSET:
+            field_dict["playMethods"] = play_methods
         if academy_modules is not UNSET:
             field_dict["academy_modules"] = academy_modules
         if active is not UNSET:
@@ -364,6 +427,8 @@ class MachineProfileInfo:
             field_dict["isTodo"] = is_todo
         if machine_mode is not UNSET:
             field_dict["machine_mode"] = machine_mode
+        if mode is not UNSET:
+            field_dict["mode"] = mode
         if maker is not UNSET:
             field_dict["maker"] = maker
         if maker2 is not UNSET:
@@ -428,7 +493,7 @@ class MachineProfileInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.academy_module import AcademyModule
         from ..models.blood_info import BloodInfo
         from ..models.difficulty_chart_type_1 import DifficultyChartType1
@@ -436,6 +501,72 @@ class MachineProfileInfo:
         from ..models.play_info import PlayInfo
 
         d = dict(src_dict)
+        has_writeup = d.pop("hasWriteup", UNSET)
+
+        def _parse_file_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        file_name = _parse_file_name(d.pop("fileName", UNSET))
+
+        def _parse_file_password(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        file_password = _parse_file_password(d.pop("filePassword", UNSET))
+
+        def _parse_file_size(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        file_size = _parse_file_size(d.pop("fileSize", UNSET))
+
+        def _parse_play_methods(data: object) -> list[None | str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                componentsschemas_string_array_type_0 = []
+                _componentsschemas_string_array_type_0 = data
+                for (
+                    componentsschemas_string_array_type_0_item_data
+                ) in _componentsschemas_string_array_type_0:
+
+                    def _parse_componentsschemas_string_array_type_0_item(
+                        data: object,
+                    ) -> None | str:
+                        if data is None:
+                            return data
+                        return cast(None | str, data)
+
+                    componentsschemas_string_array_type_0_item = (
+                        _parse_componentsschemas_string_array_type_0_item(
+                            componentsschemas_string_array_type_0_item_data
+                        )
+                    )
+
+                    componentsschemas_string_array_type_0.append(
+                        componentsschemas_string_array_type_0_item
+                    )
+
+                return componentsschemas_string_array_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[None | str] | None | Unset, data)
+
+        play_methods = _parse_play_methods(d.pop("playMethods", UNSET))
 
         def _parse_academy_modules(data: object) -> list[AcademyModule] | None | Unset:
             if data is None:
@@ -566,6 +697,15 @@ class MachineProfileInfo:
             return cast(None | str | Unset, data)
 
         machine_mode = _parse_machine_mode(d.pop("machine_mode", UNSET))
+
+        def _parse_mode(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        mode = _parse_mode(d.pop("mode", UNSET))
 
         def _parse_maker(data: object) -> Maker | None | Unset:
             if data is None:
@@ -717,6 +857,11 @@ class MachineProfileInfo:
         experience_points = d.pop("experience_points", UNSET)
 
         machine_profile_info = cls(
+            has_writeup=has_writeup,
+            file_name=file_name,
+            file_password=file_password,
+            file_size=file_size,
+            play_methods=play_methods,
             academy_modules=academy_modules,
             active=active,
             auth_user_first_root_time=auth_user_first_root_time,
@@ -738,6 +883,7 @@ class MachineProfileInfo:
             is_guided_enabled=is_guided_enabled,
             is_todo=is_todo,
             machine_mode=machine_mode,
+            mode=mode,
             maker=maker,
             maker2=maker2,
             name=name,

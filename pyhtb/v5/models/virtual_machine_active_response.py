@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,7 +15,7 @@ T = TypeVar("T", bound="VirtualMachineActiveResponse")
 
 @_attrs_define
 class VirtualMachineActiveResponse:
-    """Schema definition for Virtual Machine Active responses
+    """Active virtual machine details, or null when no VM is active.
 
     Attributes:
         info (None | VirtualMachineActiveInfo):
@@ -44,7 +44,7 @@ class VirtualMachineActiveResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.virtual_machine_active_info import VirtualMachineActiveInfo
 
         d = dict(src_dict)

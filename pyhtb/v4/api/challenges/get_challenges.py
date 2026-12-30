@@ -11,6 +11,7 @@ from ...models.get_challenges_sort_by import GetChallengesSortBy
 from ...models.get_challenges_sort_type import GetChallengesSortType
 from ...models.get_challenges_state_item import GetChallengesStateItem
 from ...models.get_challenges_status import GetChallengesStatus
+from ...models.get_challenges_tags import GetChallengesTags
 from ...models.get_challenges_todo import GetChallengesTodo
 from ...models.message import Message
 from ...types import UNSET, Response, Unset
@@ -28,6 +29,7 @@ def _get_kwargs(
     keyword: str | Unset = UNSET,
     category: list[int] | Unset = UNSET,
     todo: GetChallengesTodo | Unset = UNSET,
+    tags: GetChallengesTags | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -86,6 +88,12 @@ def _get_kwargs(
 
     params["todo"] = json_todo
 
+    json_tags: dict[str, Any] | Unset = UNSET
+    if not isinstance(tags, Unset):
+        json_tags = tags.to_dict()
+    if not isinstance(json_tags, Unset):
+        params.update(json_tags)
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
@@ -140,10 +148,11 @@ def sync_detailed(
     keyword: str | Unset = UNSET,
     category: list[int] | Unset = UNSET,
     todo: GetChallengesTodo | Unset = UNSET,
+    tags: GetChallengesTags | Unset = UNSET,
 ) -> Response[ChallengeListResponse | Message]:
     """Get list of challenges
 
-     Porivdes a list of challenges with limited challenge info
+     List challenges.
 
     Args:
         page (int | Unset):
@@ -156,6 +165,7 @@ def sync_detailed(
         keyword (str | Unset):  Example: hack.
         category (list[int] | Unset):
         todo (GetChallengesTodo | Unset):
+        tags (GetChallengesTags | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,6 +186,7 @@ def sync_detailed(
         keyword=keyword,
         category=category,
         todo=todo,
+        tags=tags,
     )
 
     response = client.get_httpx_client().request(
@@ -198,10 +209,11 @@ def sync(
     keyword: str | Unset = UNSET,
     category: list[int] | Unset = UNSET,
     todo: GetChallengesTodo | Unset = UNSET,
+    tags: GetChallengesTags | Unset = UNSET,
 ) -> ChallengeListResponse | Message | None:
     """Get list of challenges
 
-     Porivdes a list of challenges with limited challenge info
+     List challenges.
 
     Args:
         page (int | Unset):
@@ -214,6 +226,7 @@ def sync(
         keyword (str | Unset):  Example: hack.
         category (list[int] | Unset):
         todo (GetChallengesTodo | Unset):
+        tags (GetChallengesTags | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -235,6 +248,7 @@ def sync(
         keyword=keyword,
         category=category,
         todo=todo,
+        tags=tags,
     ).parsed
 
 
@@ -251,10 +265,11 @@ async def asyncio_detailed(
     keyword: str | Unset = UNSET,
     category: list[int] | Unset = UNSET,
     todo: GetChallengesTodo | Unset = UNSET,
+    tags: GetChallengesTags | Unset = UNSET,
 ) -> Response[ChallengeListResponse | Message]:
     """Get list of challenges
 
-     Porivdes a list of challenges with limited challenge info
+     List challenges.
 
     Args:
         page (int | Unset):
@@ -267,6 +282,7 @@ async def asyncio_detailed(
         keyword (str | Unset):  Example: hack.
         category (list[int] | Unset):
         todo (GetChallengesTodo | Unset):
+        tags (GetChallengesTags | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -287,6 +303,7 @@ async def asyncio_detailed(
         keyword=keyword,
         category=category,
         todo=todo,
+        tags=tags,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -307,10 +324,11 @@ async def asyncio(
     keyword: str | Unset = UNSET,
     category: list[int] | Unset = UNSET,
     todo: GetChallengesTodo | Unset = UNSET,
+    tags: GetChallengesTags | Unset = UNSET,
 ) -> ChallengeListResponse | Message | None:
     """Get list of challenges
 
-     Porivdes a list of challenges with limited challenge info
+     List challenges.
 
     Args:
         page (int | Unset):
@@ -323,6 +341,7 @@ async def asyncio(
         keyword (str | Unset):  Example: hack.
         category (list[int] | Unset):
         todo (GetChallengesTodo | Unset):
+        tags (GetChallengesTags | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -345,5 +364,6 @@ async def asyncio(
             keyword=keyword,
             category=category,
             todo=todo,
+            tags=tags,
         )
     ).parsed

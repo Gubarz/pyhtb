@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,6 +15,7 @@ T = TypeVar("T", bound="MachineAcitivtyItem")
 class MachineAcitivtyItem:
     """
     Attributes:
+        avatar_url (None | str | Unset):
         blood_type (None | str | Unset):
         created_at (str | Unset):
         date (str | Unset):
@@ -25,6 +26,7 @@ class MachineAcitivtyItem:
         user_name (str | Unset):
     """
 
+    avatar_url: None | str | Unset = UNSET
     blood_type: None | str | Unset = UNSET
     created_at: str | Unset = UNSET
     date: str | Unset = UNSET
@@ -36,6 +38,12 @@ class MachineAcitivtyItem:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        avatar_url: None | str | Unset
+        if isinstance(self.avatar_url, Unset):
+            avatar_url = UNSET
+        else:
+            avatar_url = self.avatar_url
+
         blood_type: None | str | Unset
         if isinstance(self.blood_type, Unset):
             blood_type = UNSET
@@ -63,6 +71,8 @@ class MachineAcitivtyItem:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if avatar_url is not UNSET:
+            field_dict["avatar_url"] = avatar_url
         if blood_type is not UNSET:
             field_dict["blood_type"] = blood_type
         if created_at is not UNSET:
@@ -83,8 +93,17 @@ class MachineAcitivtyItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+
+        def _parse_avatar_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        avatar_url = _parse_avatar_url(d.pop("avatar_url", UNSET))
 
         def _parse_blood_type(data: object) -> None | str | Unset:
             if data is None:
@@ -117,6 +136,7 @@ class MachineAcitivtyItem:
         user_name = d.pop("user_name", UNSET)
 
         machine_acitivty_item = cls(
+            avatar_url=avatar_url,
             blood_type=blood_type,
             created_at=created_at,
             date=date,

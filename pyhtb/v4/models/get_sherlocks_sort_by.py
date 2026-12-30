@@ -2,9 +2,10 @@ from enum import Enum
 
 
 class GetSherlocksSortBy(str, Enum):
-    CATEGORY = "category"
+    CATEGORY_NAME = "category_name"
     NAME = "name"
     RATING = "rating"
+    RELEASE_DATE = "release_date"
     SOLVES = "solves"
 
     def __str__(self) -> str:

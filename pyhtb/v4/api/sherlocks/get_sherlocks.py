@@ -10,6 +10,8 @@ from ...models.get_sherlocks_sort_by import GetSherlocksSortBy
 from ...models.get_sherlocks_sort_type import GetSherlocksSortType
 from ...models.get_sherlocks_state_item import GetSherlocksStateItem
 from ...models.get_sherlocks_status import GetSherlocksStatus
+from ...models.get_sherlocks_tags import GetSherlocksTags
+from ...models.get_sherlocks_todo import GetSherlocksTodo
 from ...models.message import Message
 from ...models.sherlock_item_list import SherlockItemList
 from ...types import UNSET, Response, Unset
@@ -24,6 +26,8 @@ def _get_kwargs(
     category: list[int] | Unset = UNSET,
     keyword: str | Unset = UNSET,
     status: GetSherlocksStatus | Unset = UNSET,
+    todo: GetSherlocksTodo | Unset = UNSET,
+    tags: GetSherlocksTags | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -73,6 +77,18 @@ def _get_kwargs(
         json_status = status.value
 
     params["status"] = json_status
+
+    json_todo: int | Unset = UNSET
+    if not isinstance(todo, Unset):
+        json_todo = todo.value
+
+    params["todo"] = json_todo
+
+    json_tags: dict[str, Any] | Unset = UNSET
+    if not isinstance(tags, Unset):
+        json_tags = tags.to_dict()
+    if not isinstance(json_tags, Unset):
+        params.update(json_tags)
 
     params["per_page"] = per_page
 
@@ -129,12 +145,14 @@ def sync_detailed(
     category: list[int] | Unset = UNSET,
     keyword: str | Unset = UNSET,
     status: GetSherlocksStatus | Unset = UNSET,
+    todo: GetSherlocksTodo | Unset = UNSET,
+    tags: GetSherlocksTags | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
 ) -> Response[Message | SherlockItemList]:
     """Get list of Sherlocks
 
-     Retrieve a list of Sherlock instances.
+     List Sherlocks.
 
     Args:
         sort_type (GetSherlocksSortType | Unset):
@@ -144,6 +162,8 @@ def sync_detailed(
         category (list[int] | Unset):
         keyword (str | Unset):  Example: hack.
         status (GetSherlocksStatus | Unset):
+        todo (GetSherlocksTodo | Unset):
+        tags (GetSherlocksTags | Unset):
         per_page (int | Unset):
         page (int | Unset):
 
@@ -163,6 +183,8 @@ def sync_detailed(
         category=category,
         keyword=keyword,
         status=status,
+        todo=todo,
+        tags=tags,
         per_page=per_page,
         page=page,
     )
@@ -184,12 +206,14 @@ def sync(
     category: list[int] | Unset = UNSET,
     keyword: str | Unset = UNSET,
     status: GetSherlocksStatus | Unset = UNSET,
+    todo: GetSherlocksTodo | Unset = UNSET,
+    tags: GetSherlocksTags | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
 ) -> Message | SherlockItemList | None:
     """Get list of Sherlocks
 
-     Retrieve a list of Sherlock instances.
+     List Sherlocks.
 
     Args:
         sort_type (GetSherlocksSortType | Unset):
@@ -199,6 +223,8 @@ def sync(
         category (list[int] | Unset):
         keyword (str | Unset):  Example: hack.
         status (GetSherlocksStatus | Unset):
+        todo (GetSherlocksTodo | Unset):
+        tags (GetSherlocksTags | Unset):
         per_page (int | Unset):
         page (int | Unset):
 
@@ -219,6 +245,8 @@ def sync(
         category=category,
         keyword=keyword,
         status=status,
+        todo=todo,
+        tags=tags,
         per_page=per_page,
         page=page,
     ).parsed
@@ -234,12 +262,14 @@ async def asyncio_detailed(
     category: list[int] | Unset = UNSET,
     keyword: str | Unset = UNSET,
     status: GetSherlocksStatus | Unset = UNSET,
+    todo: GetSherlocksTodo | Unset = UNSET,
+    tags: GetSherlocksTags | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
 ) -> Response[Message | SherlockItemList]:
     """Get list of Sherlocks
 
-     Retrieve a list of Sherlock instances.
+     List Sherlocks.
 
     Args:
         sort_type (GetSherlocksSortType | Unset):
@@ -249,6 +279,8 @@ async def asyncio_detailed(
         category (list[int] | Unset):
         keyword (str | Unset):  Example: hack.
         status (GetSherlocksStatus | Unset):
+        todo (GetSherlocksTodo | Unset):
+        tags (GetSherlocksTags | Unset):
         per_page (int | Unset):
         page (int | Unset):
 
@@ -268,6 +300,8 @@ async def asyncio_detailed(
         category=category,
         keyword=keyword,
         status=status,
+        todo=todo,
+        tags=tags,
         per_page=per_page,
         page=page,
     )
@@ -287,12 +321,14 @@ async def asyncio(
     category: list[int] | Unset = UNSET,
     keyword: str | Unset = UNSET,
     status: GetSherlocksStatus | Unset = UNSET,
+    todo: GetSherlocksTodo | Unset = UNSET,
+    tags: GetSherlocksTags | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
 ) -> Message | SherlockItemList | None:
     """Get list of Sherlocks
 
-     Retrieve a list of Sherlock instances.
+     List Sherlocks.
 
     Args:
         sort_type (GetSherlocksSortType | Unset):
@@ -302,6 +338,8 @@ async def asyncio(
         category (list[int] | Unset):
         keyword (str | Unset):  Example: hack.
         status (GetSherlocksStatus | Unset):
+        todo (GetSherlocksTodo | Unset):
+        tags (GetSherlocksTags | Unset):
         per_page (int | Unset):
         page (int | Unset):
 
@@ -323,6 +361,8 @@ async def asyncio(
             category=category,
             keyword=keyword,
             status=status,
+            todo=todo,
+            tags=tags,
             per_page=per_page,
             page=page,
         )

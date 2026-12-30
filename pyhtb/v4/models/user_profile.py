@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,6 +23,7 @@ T = TypeVar("T", bound="UserProfile")
 class UserProfile:
     """
     Attributes:
+        labs_membership (str | Unset):
         avatar (str | Unset):
         country_code (str | Unset):
         country_name (str | Unset):
@@ -68,6 +69,7 @@ class UserProfile:
         account_id (str | Unset):
     """
 
+    labs_membership: str | Unset = UNSET
     avatar: str | Unset = UNSET
     country_code: str | Unset = UNSET
     country_name: str | Unset = UNSET
@@ -117,6 +119,8 @@ class UserProfile:
         from ..models.user_profile_university_team_type_0 import (
             UserProfileUniversityTeamType0,
         )
+
+        labs_membership = self.labs_membership
 
         avatar = self.avatar
 
@@ -265,6 +269,8 @@ class UserProfile:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if labs_membership is not UNSET:
+            field_dict["labs_membership"] = labs_membership
         if avatar is not UNSET:
             field_dict["avatar"] = avatar
         if country_code is not UNSET:
@@ -355,13 +361,15 @@ class UserProfile:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.user_profile_team import UserProfileTeam
         from ..models.user_profile_university_team_type_0 import (
             UserProfileUniversityTeamType0,
         )
 
         d = dict(src_dict)
+        labs_membership = d.pop("labs_membership", UNSET)
+
         avatar = d.pop("avatar", UNSET)
 
         country_code = d.pop("country_code", UNSET)
@@ -564,6 +572,7 @@ class UserProfile:
         account_id = d.pop("account_id", UNSET)
 
         user_profile = cls(
+            labs_membership=labs_membership,
             avatar=avatar,
             country_code=country_code,
             country_name=country_name,

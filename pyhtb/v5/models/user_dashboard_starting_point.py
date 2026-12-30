@@ -1,43 +1,45 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="UserDashboardStartingPoint")
 
 
 @_attrs_define
 class UserDashboardStartingPoint:
-    """Summary information for a Starting Point tier card.
+    """Dashboard Starting Point content.
 
     Attributes:
-        description (str): Short tier description shown in the dashboard.
-        completion_percentage (int): Overall completion percentage for the tier.
-        free_machine_completion_percentage (int): Completion percentage for free machines within the tier.
-        avatar (str): Relative asset path for the tier avatar.
-        avatar_url (str): Absolute URL to the tier avatar.
-        progress (int): Percentage progress toward finishing the tier.
-        tasks_completed (int): Number of tasks completed.
-        tasks_total (int): Total number of tasks available.
-        id (int): Tier identifier.
-        name (str): Tier display name.
-        type_ (str): Resource type label (e.g., Starting Point).
+        description (str | Unset): Short tier description shown in the dashboard.
+        completion_percentage (int | Unset): Overall completion percentage for the tier.
+        free_machine_completion_percentage (int | Unset): Completion percentage for free machines within the tier.
+        avatar (str | Unset): Relative asset path for the tier avatar.
+        avatar_url (str | Unset): Absolute URL to the tier avatar.
+        progress (int | Unset): Percentage progress toward finishing the tier.
+        tasks_completed (int | Unset): Number of tasks completed.
+        tasks_total (int | Unset): Total number of tasks available.
+        id (int | Unset): Tier identifier.
+        name (str | Unset): Tier display name.
+        type_ (str | Unset): Resource type label (e.g., Starting Point).
     """
 
-    description: str
-    completion_percentage: int
-    free_machine_completion_percentage: int
-    avatar: str
-    avatar_url: str
-    progress: int
-    tasks_completed: int
-    tasks_total: int
-    id: int
-    name: str
-    type_: str
+    description: str | Unset = UNSET
+    completion_percentage: int | Unset = UNSET
+    free_machine_completion_percentage: int | Unset = UNSET
+    avatar: str | Unset = UNSET
+    avatar_url: str | Unset = UNSET
+    progress: int | Unset = UNSET
+    tasks_completed: int | Unset = UNSET
+    tasks_total: int | Unset = UNSET
+    id: int | Unset = UNSET
+    name: str | Unset = UNSET
+    type_: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,48 +67,60 @@ class UserDashboardStartingPoint:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "description": description,
-                "completionPercentage": completion_percentage,
-                "freeMachineCompletionPercentage": free_machine_completion_percentage,
-                "avatar": avatar,
-                "avatarUrl": avatar_url,
-                "progress": progress,
-                "tasksCompleted": tasks_completed,
-                "tasksTotal": tasks_total,
-                "id": id,
-                "name": name,
-                "type": type_,
-            }
-        )
+        field_dict.update({})
+        if description is not UNSET:
+            field_dict["description"] = description
+        if completion_percentage is not UNSET:
+            field_dict["completionPercentage"] = completion_percentage
+        if free_machine_completion_percentage is not UNSET:
+            field_dict["freeMachineCompletionPercentage"] = (
+                free_machine_completion_percentage
+            )
+        if avatar is not UNSET:
+            field_dict["avatar"] = avatar
+        if avatar_url is not UNSET:
+            field_dict["avatarUrl"] = avatar_url
+        if progress is not UNSET:
+            field_dict["progress"] = progress
+        if tasks_completed is not UNSET:
+            field_dict["tasksCompleted"] = tasks_completed
+        if tasks_total is not UNSET:
+            field_dict["tasksTotal"] = tasks_total
+        if id is not UNSET:
+            field_dict["id"] = id
+        if name is not UNSET:
+            field_dict["name"] = name
+        if type_ is not UNSET:
+            field_dict["type"] = type_
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        description = d.pop("description")
+        description = d.pop("description", UNSET)
 
-        completion_percentage = d.pop("completionPercentage")
+        completion_percentage = d.pop("completionPercentage", UNSET)
 
-        free_machine_completion_percentage = d.pop("freeMachineCompletionPercentage")
+        free_machine_completion_percentage = d.pop(
+            "freeMachineCompletionPercentage", UNSET
+        )
 
-        avatar = d.pop("avatar")
+        avatar = d.pop("avatar", UNSET)
 
-        avatar_url = d.pop("avatarUrl")
+        avatar_url = d.pop("avatarUrl", UNSET)
 
-        progress = d.pop("progress")
+        progress = d.pop("progress", UNSET)
 
-        tasks_completed = d.pop("tasksCompleted")
+        tasks_completed = d.pop("tasksCompleted", UNSET)
 
-        tasks_total = d.pop("tasksTotal")
+        tasks_total = d.pop("tasksTotal", UNSET)
 
-        id = d.pop("id")
+        id = d.pop("id", UNSET)
 
-        name = d.pop("name")
+        name = d.pop("name", UNSET)
 
-        type_ = d.pop("type")
+        type_ = d.pop("type", UNSET)
 
         user_dashboard_starting_point = cls(
             description=description,

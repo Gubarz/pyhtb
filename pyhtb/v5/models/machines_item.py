@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -54,6 +54,7 @@ class MachinesItem:
         task_completion_percentage (str):
         sp_flag (int):
         is_single_flag (bool):
+        has_writeup (bool | Unset):
         retired_date (datetime.datetime | None | Unset):
         active (bool | None | Unset):
         ip (None | str | Unset):
@@ -90,6 +91,7 @@ class MachinesItem:
     task_completion_percentage: str
     sp_flag: int
     is_single_flag: bool
+    has_writeup: bool | Unset = UNSET
     retired_date: datetime.datetime | None | Unset = UNSET
     active: bool | None | Unset = UNSET
     ip: None | str | Unset = UNSET
@@ -164,6 +166,8 @@ class MachinesItem:
 
         is_single_flag = self.is_single_flag
 
+        has_writeup = self.has_writeup
+
         retired_date: None | str | Unset
         if isinstance(self.retired_date, Unset):
             retired_date = UNSET
@@ -233,6 +237,8 @@ class MachinesItem:
                 "isSingleFlag": is_single_flag,
             }
         )
+        if has_writeup is not UNSET:
+            field_dict["hasWriteup"] = has_writeup
         if retired_date is not UNSET:
             field_dict["retiredDate"] = retired_date
         if active is not UNSET:
@@ -247,7 +253,7 @@ class MachinesItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.feedback_for_chart import FeedbackForChart
         from ..models.machine_creator import MachineCreator
         from ..models.machine_label import MachineLabel
@@ -322,6 +328,8 @@ class MachinesItem:
         sp_flag = d.pop("spFlag")
 
         is_single_flag = d.pop("isSingleFlag")
+
+        has_writeup = d.pop("hasWriteup", UNSET)
 
         def _parse_retired_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -418,6 +426,7 @@ class MachinesItem:
             task_completion_percentage=task_completion_percentage,
             sp_flag=sp_flag,
             is_single_flag=is_single_flag,
+            has_writeup=has_writeup,
             retired_date=retired_date,
             active=active,
             ip=ip,

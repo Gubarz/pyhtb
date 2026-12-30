@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,7 +20,7 @@ T = TypeVar("T", bound="User")
 class User:
     """
     Attributes:
-        avatar_thumb (str | Unset):
+        avatar_thumb (None | str | Unset):
         id (int | Unset):
         name (str | Unset):
         points (int | Unset):
@@ -32,7 +32,7 @@ class User:
         user_owns_count (int | Unset):
     """
 
-    avatar_thumb: str | Unset = UNSET
+    avatar_thumb: None | str | Unset = UNSET
     id: int | Unset = UNSET
     name: str | Unset = UNSET
     points: int | Unset = UNSET
@@ -45,7 +45,11 @@ class User:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        avatar_thumb = self.avatar_thumb
+        avatar_thumb: None | str | Unset
+        if isinstance(self.avatar_thumb, Unset):
+            avatar_thumb = UNSET
+        else:
+            avatar_thumb = self.avatar_thumb
 
         id = self.id
 
@@ -103,11 +107,19 @@ class User:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.user_ranking import UserRanking
 
         d = dict(src_dict)
-        avatar_thumb = d.pop("avatar_thumb", UNSET)
+
+        def _parse_avatar_thumb(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        avatar_thumb = _parse_avatar_thumb(d.pop("avatar_thumb", UNSET))
 
         id = d.pop("id", UNSET)
 

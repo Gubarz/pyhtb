@@ -6,6 +6,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.message import Message
+from ...models.recommended_machine_response import RecommendedMachineResponse
 from ...types import Response
 
 
@@ -21,7 +22,12 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Message | None:
+) -> Message | RecommendedMachineResponse | None:
+    if response.status_code == 200:
+        response_200 = RecommendedMachineResponse.from_dict(response.json())
+
+        return response_200
+
     if response.status_code == 400:
         response_400 = Message.from_dict(response.json())
 
@@ -35,7 +41,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Message]:
+) -> Response[Message | RecommendedMachineResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -47,7 +53,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Message]:
+) -> Response[Message | RecommendedMachineResponse]:
     """Get recommended machines
 
      Retrieves information related to /machine/recommended
@@ -57,7 +63,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Message]
+        Response[Message | RecommendedMachineResponse]
     """
 
     kwargs = _get_kwargs()
@@ -72,7 +78,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-) -> Message | None:
+) -> Message | RecommendedMachineResponse | None:
     """Get recommended machines
 
      Retrieves information related to /machine/recommended
@@ -82,7 +88,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Message
+        Message | RecommendedMachineResponse
     """
 
     return sync_detailed(
@@ -93,7 +99,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Message]:
+) -> Response[Message | RecommendedMachineResponse]:
     """Get recommended machines
 
      Retrieves information related to /machine/recommended
@@ -103,7 +109,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Message]
+        Response[Message | RecommendedMachineResponse]
     """
 
     kwargs = _get_kwargs()
@@ -116,7 +122,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-) -> Message | None:
+) -> Message | RecommendedMachineResponse | None:
     """Get recommended machines
 
      Retrieves information related to /machine/recommended
@@ -126,7 +132,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Message
+        Message | RecommendedMachineResponse
     """
 
     return (

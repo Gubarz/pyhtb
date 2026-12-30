@@ -6,6 +6,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.generic_error_response import GenericErrorResponse
+from ...models.get_universities_sort_type import GetUniversitiesSortType
 from ...models.universities_response import UniversitiesResponse
 from ...types import UNSET, Response, Unset
 
@@ -14,6 +15,10 @@ def _get_kwargs(
     *,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
+    name: str | Unset = UNSET,
+    country_code: str | Unset = UNSET,
+    sort_by: str | Unset = UNSET,
+    sort_type: GetUniversitiesSortType | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -21,6 +26,18 @@ def _get_kwargs(
     params["per_page"] = per_page
 
     params["page"] = page
+
+    params["name"] = name
+
+    params["country_code"] = country_code
+
+    params["sort_by"] = sort_by
+
+    json_sort_type: str | Unset = UNSET
+    if not isinstance(sort_type, Unset):
+        json_sort_type = sort_type.value
+
+    params["sort_type"] = json_sort_type
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -68,6 +85,10 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
+    name: str | Unset = UNSET,
+    country_code: str | Unset = UNSET,
+    sort_by: str | Unset = UNSET,
+    sort_type: GetUniversitiesSortType | Unset = UNSET,
 ) -> Response[GenericErrorResponse | UniversitiesResponse]:
     """Get Universities
 
@@ -76,6 +97,10 @@ def sync_detailed(
     Args:
         per_page (int | Unset):
         page (int | Unset):
+        name (str | Unset):
+        country_code (str | Unset):
+        sort_by (str | Unset):
+        sort_type (GetUniversitiesSortType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -88,6 +113,10 @@ def sync_detailed(
     kwargs = _get_kwargs(
         per_page=per_page,
         page=page,
+        name=name,
+        country_code=country_code,
+        sort_by=sort_by,
+        sort_type=sort_type,
     )
 
     response = client.get_httpx_client().request(
@@ -102,6 +131,10 @@ def sync(
     client: AuthenticatedClient | Client,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
+    name: str | Unset = UNSET,
+    country_code: str | Unset = UNSET,
+    sort_by: str | Unset = UNSET,
+    sort_type: GetUniversitiesSortType | Unset = UNSET,
 ) -> GenericErrorResponse | UniversitiesResponse | None:
     """Get Universities
 
@@ -110,6 +143,10 @@ def sync(
     Args:
         per_page (int | Unset):
         page (int | Unset):
+        name (str | Unset):
+        country_code (str | Unset):
+        sort_by (str | Unset):
+        sort_type (GetUniversitiesSortType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -123,6 +160,10 @@ def sync(
         client=client,
         per_page=per_page,
         page=page,
+        name=name,
+        country_code=country_code,
+        sort_by=sort_by,
+        sort_type=sort_type,
     ).parsed
 
 
@@ -131,6 +172,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
+    name: str | Unset = UNSET,
+    country_code: str | Unset = UNSET,
+    sort_by: str | Unset = UNSET,
+    sort_type: GetUniversitiesSortType | Unset = UNSET,
 ) -> Response[GenericErrorResponse | UniversitiesResponse]:
     """Get Universities
 
@@ -139,6 +184,10 @@ async def asyncio_detailed(
     Args:
         per_page (int | Unset):
         page (int | Unset):
+        name (str | Unset):
+        country_code (str | Unset):
+        sort_by (str | Unset):
+        sort_type (GetUniversitiesSortType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -151,6 +200,10 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         per_page=per_page,
         page=page,
+        name=name,
+        country_code=country_code,
+        sort_by=sort_by,
+        sort_type=sort_type,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -163,6 +216,10 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
+    name: str | Unset = UNSET,
+    country_code: str | Unset = UNSET,
+    sort_by: str | Unset = UNSET,
+    sort_type: GetUniversitiesSortType | Unset = UNSET,
 ) -> GenericErrorResponse | UniversitiesResponse | None:
     """Get Universities
 
@@ -171,6 +228,10 @@ async def asyncio(
     Args:
         per_page (int | Unset):
         page (int | Unset):
+        name (str | Unset):
+        country_code (str | Unset):
+        sort_by (str | Unset):
+        sort_type (GetUniversitiesSortType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -185,5 +246,9 @@ async def asyncio(
             client=client,
             per_page=per_page,
             page=page,
+            name=name,
+            country_code=country_code,
+            sort_by=sort_by,
+            sort_type=sort_type,
         )
     ).parsed

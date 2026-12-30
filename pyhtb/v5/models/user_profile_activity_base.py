@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,7 +21,9 @@ class UserProfileActivityBase:
         name (str):
         points (int):
         own_date (datetime.datetime):
+        avatar_url (None | str | Unset):
         avatar (str | Unset):
+        avatarUrl (str | Unset): Avatar URL for the activity entry.
         blood (bool | None | Unset):
     """
 
@@ -30,7 +32,9 @@ class UserProfileActivityBase:
     name: str
     points: int
     own_date: datetime.datetime
+    avatar_url: None | str | Unset = UNSET
     avatar: str | Unset = UNSET
+    avatarUrl: str | Unset = UNSET
     blood: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -45,7 +49,15 @@ class UserProfileActivityBase:
 
         own_date = self.own_date.isoformat()
 
+        avatar_url: None | str | Unset
+        if isinstance(self.avatar_url, Unset):
+            avatar_url = UNSET
+        else:
+            avatar_url = self.avatar_url
+
         avatar = self.avatar
+
+        avatarUrl = self.avatarUrl
 
         blood: bool | None | Unset
         if isinstance(self.blood, Unset):
@@ -64,15 +76,19 @@ class UserProfileActivityBase:
                 "ownDate": own_date,
             }
         )
+        if avatar_url is not UNSET:
+            field_dict["avatar_url"] = avatar_url
         if avatar is not UNSET:
             field_dict["avatar"] = avatar
+        if avatarUrl is not UNSET:
+            field_dict["avatarUrl"] = avatarUrl
         if blood is not UNSET:
             field_dict["blood"] = blood
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         type_ = d.pop("type")
 
@@ -84,7 +100,18 @@ class UserProfileActivityBase:
 
         own_date = datetime.datetime.fromisoformat(d.pop("ownDate"))
 
+        def _parse_avatar_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        avatar_url = _parse_avatar_url(d.pop("avatar_url", UNSET))
+
         avatar = d.pop("avatar", UNSET)
+
+        avatarUrl = d.pop("avatarUrl", UNSET)
 
         def _parse_blood(data: object) -> bool | None | Unset:
             if data is None:
@@ -101,7 +128,9 @@ class UserProfileActivityBase:
             name=name,
             points=points,
             own_date=own_date,
+            avatar_url=avatar_url,
             avatar=avatar,
+            avatarUrl=avatarUrl,
             blood=blood,
         )
 

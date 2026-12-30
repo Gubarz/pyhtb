@@ -6,6 +6,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.challenge_suggested_response import ChallengeSuggestedResponse
+from ...models.generic_400_message import Generic400Message
 from ...models.message import Message
 from ...types import Response
 
@@ -22,7 +23,7 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ChallengeSuggestedResponse | Message | None:
+) -> ChallengeSuggestedResponse | Generic400Message | Message | None:
     if response.status_code == 200:
         response_200 = ChallengeSuggestedResponse.from_dict(response.json())
 
@@ -33,6 +34,11 @@ def _parse_response(
 
         return response_400
 
+    if response.status_code == 403:
+        response_403 = Generic400Message.from_dict(response.json())
+
+        return response_403
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -41,7 +47,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ChallengeSuggestedResponse | Message]:
+) -> Response[ChallengeSuggestedResponse | Generic400Message | Message]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -53,7 +59,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[ChallengeSuggestedResponse | Message]:
+) -> Response[ChallengeSuggestedResponse | Generic400Message | Message]:
     """challenge Suggestion
 
      Retrieves information related to /challenge/suggested
@@ -63,7 +69,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ChallengeSuggestedResponse | Message]
+        Response[ChallengeSuggestedResponse | Generic400Message | Message]
     """
 
     kwargs = _get_kwargs()
@@ -78,7 +84,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-) -> ChallengeSuggestedResponse | Message | None:
+) -> ChallengeSuggestedResponse | Generic400Message | Message | None:
     """challenge Suggestion
 
      Retrieves information related to /challenge/suggested
@@ -88,7 +94,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ChallengeSuggestedResponse | Message
+        ChallengeSuggestedResponse | Generic400Message | Message
     """
 
     return sync_detailed(
@@ -99,7 +105,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[ChallengeSuggestedResponse | Message]:
+) -> Response[ChallengeSuggestedResponse | Generic400Message | Message]:
     """challenge Suggestion
 
      Retrieves information related to /challenge/suggested
@@ -109,7 +115,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ChallengeSuggestedResponse | Message]
+        Response[ChallengeSuggestedResponse | Generic400Message | Message]
     """
 
     kwargs = _get_kwargs()
@@ -122,7 +128,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-) -> ChallengeSuggestedResponse | Message | None:
+) -> ChallengeSuggestedResponse | Generic400Message | Message | None:
     """challenge Suggestion
 
      Retrieves information related to /challenge/suggested
@@ -132,7 +138,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ChallengeSuggestedResponse | Message
+        ChallengeSuggestedResponse | Generic400Message | Message
     """
 
     return (

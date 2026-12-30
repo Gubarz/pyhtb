@@ -1,39 +1,41 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="UserDashboardFortress")
 
 
 @_attrs_define
 class UserDashboardFortress:
-    """Summary information for fortress cards surfaced on dashboard views.
+    """Dashboard fortress.
 
     Attributes:
-        points (int): Points available for the fortress.
-        avatar_url (str): Absolute URL for the fortress avatar.
-        solves_count (int): Number of user solves recorded.
-        tasks_completed (int): Completed fortress tasks.
-        tasks_total (int): Total fortress tasks.
-        progress (int): Completion percentage for the fortress.
-        id (int): Fortress identifier.
-        name (str): Fortress display name.
-        type_ (str): Resource type label (e.g., Fortress).
+        points (int | Unset): Points available for the fortress.
+        avatar_url (str | Unset): Absolute URL for the fortress avatar.
+        solves_count (int | Unset): Number of user solves recorded.
+        tasks_completed (int | Unset): Completed fortress tasks.
+        tasks_total (int | Unset): Total fortress tasks.
+        progress (int | Unset): Completion percentage for the fortress.
+        id (int | Unset): Fortress identifier.
+        name (str | Unset): Fortress display name.
+        type_ (str | Unset): Resource type label (e.g., Fortress).
     """
 
-    points: int
-    avatar_url: str
-    solves_count: int
-    tasks_completed: int
-    tasks_total: int
-    progress: int
-    id: int
-    name: str
-    type_: str
+    points: int | Unset = UNSET
+    avatar_url: str | Unset = UNSET
+    solves_count: int | Unset = UNSET
+    tasks_completed: int | Unset = UNSET
+    tasks_total: int | Unset = UNSET
+    progress: int | Unset = UNSET
+    id: int | Unset = UNSET
+    name: str | Unset = UNSET
+    type_: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -57,42 +59,48 @@ class UserDashboardFortress:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "points": points,
-                "avatarUrl": avatar_url,
-                "solvesCount": solves_count,
-                "tasksCompleted": tasks_completed,
-                "tasksTotal": tasks_total,
-                "progress": progress,
-                "id": id,
-                "name": name,
-                "type": type_,
-            }
-        )
+        field_dict.update({})
+        if points is not UNSET:
+            field_dict["points"] = points
+        if avatar_url is not UNSET:
+            field_dict["avatarUrl"] = avatar_url
+        if solves_count is not UNSET:
+            field_dict["solvesCount"] = solves_count
+        if tasks_completed is not UNSET:
+            field_dict["tasksCompleted"] = tasks_completed
+        if tasks_total is not UNSET:
+            field_dict["tasksTotal"] = tasks_total
+        if progress is not UNSET:
+            field_dict["progress"] = progress
+        if id is not UNSET:
+            field_dict["id"] = id
+        if name is not UNSET:
+            field_dict["name"] = name
+        if type_ is not UNSET:
+            field_dict["type"] = type_
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        points = d.pop("points")
+        points = d.pop("points", UNSET)
 
-        avatar_url = d.pop("avatarUrl")
+        avatar_url = d.pop("avatarUrl", UNSET)
 
-        solves_count = d.pop("solvesCount")
+        solves_count = d.pop("solvesCount", UNSET)
 
-        tasks_completed = d.pop("tasksCompleted")
+        tasks_completed = d.pop("tasksCompleted", UNSET)
 
-        tasks_total = d.pop("tasksTotal")
+        tasks_total = d.pop("tasksTotal", UNSET)
 
-        progress = d.pop("progress")
+        progress = d.pop("progress", UNSET)
 
-        id = d.pop("id")
+        id = d.pop("id", UNSET)
 
-        name = d.pop("name")
+        name = d.pop("name", UNSET)
 
-        type_ = d.pop("type")
+        type_ = d.pop("type", UNSET)
 
         user_dashboard_fortress = cls(
             points=points,

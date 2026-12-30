@@ -1,175 +1,180 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="UserDashboardProlab")
 
 
 @_attrs_define
 class UserDashboardProlab:
-    """Summary information for Pro Lab entries shown on dashboard endpoints.
+    """Dashboard Pro Lab.
 
     Attributes:
-        url (str): Relative link to the Pro Lab overview.
-        mini (bool): Is item a mini-prolab or not
-        identifier (str): Short identifier or slug.
-        difficulty (None | str): Reported difficulty for the lab.
-        avatar (None | str): Relative asset path for the lab image.
-        avatar_url (str): Absolute URL for the lab image.
-        category_name (str): Track or certification name associated with the lab.
-        rating (float | None): Average participant rating.
-        rating_count (int): Number of participant ratings.
-        progress (int): Completion percentage inside the lab.
-        tasks_completed (int): Completed task count.
-        tasks_total (int): Total task count.
-        id (int): Pro Lab identifier.
-        name (str): Pro Lab display name.
-        type_ (str): Resource type label (e.g., Pro Lab).
+        avatar (str | Unset): Relative asset path for the lab image.
+        avatar_url (str | Unset): Absolute URL for the lab image.
+        category_name (str | Unset): Track or certification name associated with the lab.
+        difficulty (str | Unset): Reported difficulty for the lab.
+        id (int | Unset): Pro Lab identifier.
+        identifier (str | Unset): Short identifier or slug.
+        mini (bool | Unset): Is item a mini-prolab or not
+        name (str | Unset): Pro Lab display name.
+        progress (int | Unset): Completion percentage inside the lab.
+        rating (float | Unset): Average participant rating.
+        rating_count (int | Unset): Number of participant ratings.
+        status (str | Unset):
+        tasks_completed (int | Unset): Completed task count.
+        tasks_total (int | Unset): Total task count.
+        type_ (str | Unset):
+        url (str | Unset): Relative link to the Pro Lab overview.
     """
 
-    url: str
-    mini: bool
-    identifier: str
-    difficulty: None | str
-    avatar: None | str
-    avatar_url: str
-    category_name: str
-    rating: float | None
-    rating_count: int
-    progress: int
-    tasks_completed: int
-    tasks_total: int
-    id: int
-    name: str
-    type_: str
+    avatar: str | Unset = UNSET
+    avatar_url: str | Unset = UNSET
+    category_name: str | Unset = UNSET
+    difficulty: str | Unset = UNSET
+    id: int | Unset = UNSET
+    identifier: str | Unset = UNSET
+    mini: bool | Unset = UNSET
+    name: str | Unset = UNSET
+    progress: int | Unset = UNSET
+    rating: float | Unset = UNSET
+    rating_count: int | Unset = UNSET
+    status: str | Unset = UNSET
+    tasks_completed: int | Unset = UNSET
+    tasks_total: int | Unset = UNSET
+    type_: str | Unset = UNSET
+    url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        url = self.url
-
-        mini = self.mini
-
-        identifier = self.identifier
-
-        difficulty: None | str
-        difficulty = self.difficulty
-
-        avatar: None | str
         avatar = self.avatar
 
         avatar_url = self.avatar_url
 
         category_name = self.category_name
 
-        rating: float | None
+        difficulty = self.difficulty
+
+        id = self.id
+
+        identifier = self.identifier
+
+        mini = self.mini
+
+        name = self.name
+
+        progress = self.progress
+
         rating = self.rating
 
         rating_count = self.rating_count
 
-        progress = self.progress
+        status = self.status
 
         tasks_completed = self.tasks_completed
 
         tasks_total = self.tasks_total
 
-        id = self.id
-
-        name = self.name
-
         type_ = self.type_
+
+        url = self.url
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "url": url,
-                "mini": mini,
-                "identifier": identifier,
-                "difficulty": difficulty,
-                "avatar": avatar,
-                "avatarUrl": avatar_url,
-                "categoryName": category_name,
-                "rating": rating,
-                "ratingCount": rating_count,
-                "progress": progress,
-                "tasksCompleted": tasks_completed,
-                "tasksTotal": tasks_total,
-                "id": id,
-                "name": name,
-                "type": type_,
-            }
-        )
+        field_dict.update({})
+        if avatar is not UNSET:
+            field_dict["avatar"] = avatar
+        if avatar_url is not UNSET:
+            field_dict["avatarUrl"] = avatar_url
+        if category_name is not UNSET:
+            field_dict["categoryName"] = category_name
+        if difficulty is not UNSET:
+            field_dict["difficulty"] = difficulty
+        if id is not UNSET:
+            field_dict["id"] = id
+        if identifier is not UNSET:
+            field_dict["identifier"] = identifier
+        if mini is not UNSET:
+            field_dict["mini"] = mini
+        if name is not UNSET:
+            field_dict["name"] = name
+        if progress is not UNSET:
+            field_dict["progress"] = progress
+        if rating is not UNSET:
+            field_dict["rating"] = rating
+        if rating_count is not UNSET:
+            field_dict["ratingCount"] = rating_count
+        if status is not UNSET:
+            field_dict["status"] = status
+        if tasks_completed is not UNSET:
+            field_dict["tasksCompleted"] = tasks_completed
+        if tasks_total is not UNSET:
+            field_dict["tasksTotal"] = tasks_total
+        if type_ is not UNSET:
+            field_dict["type"] = type_
+        if url is not UNSET:
+            field_dict["url"] = url
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        url = d.pop("url")
+        avatar = d.pop("avatar", UNSET)
 
-        mini = d.pop("mini")
+        avatar_url = d.pop("avatarUrl", UNSET)
 
-        identifier = d.pop("identifier")
+        category_name = d.pop("categoryName", UNSET)
 
-        def _parse_difficulty(data: object) -> None | str:
-            if data is None:
-                return data
-            return cast(None | str, data)
+        difficulty = d.pop("difficulty", UNSET)
 
-        difficulty = _parse_difficulty(d.pop("difficulty"))
+        id = d.pop("id", UNSET)
 
-        def _parse_avatar(data: object) -> None | str:
-            if data is None:
-                return data
-            return cast(None | str, data)
+        identifier = d.pop("identifier", UNSET)
 
-        avatar = _parse_avatar(d.pop("avatar"))
+        mini = d.pop("mini", UNSET)
 
-        avatar_url = d.pop("avatarUrl")
+        name = d.pop("name", UNSET)
 
-        category_name = d.pop("categoryName")
+        progress = d.pop("progress", UNSET)
 
-        def _parse_rating(data: object) -> float | None:
-            if data is None:
-                return data
-            return cast(float | None, data)
+        rating = d.pop("rating", UNSET)
 
-        rating = _parse_rating(d.pop("rating"))
+        rating_count = d.pop("ratingCount", UNSET)
 
-        rating_count = d.pop("ratingCount")
+        status = d.pop("status", UNSET)
 
-        progress = d.pop("progress")
+        tasks_completed = d.pop("tasksCompleted", UNSET)
 
-        tasks_completed = d.pop("tasksCompleted")
+        tasks_total = d.pop("tasksTotal", UNSET)
 
-        tasks_total = d.pop("tasksTotal")
+        type_ = d.pop("type", UNSET)
 
-        id = d.pop("id")
-
-        name = d.pop("name")
-
-        type_ = d.pop("type")
+        url = d.pop("url", UNSET)
 
         user_dashboard_prolab = cls(
-            url=url,
-            mini=mini,
-            identifier=identifier,
-            difficulty=difficulty,
             avatar=avatar,
             avatar_url=avatar_url,
             category_name=category_name,
+            difficulty=difficulty,
+            id=id,
+            identifier=identifier,
+            mini=mini,
+            name=name,
+            progress=progress,
             rating=rating,
             rating_count=rating_count,
-            progress=progress,
+            status=status,
             tasks_completed=tasks_completed,
             tasks_total=tasks_total,
-            id=id,
-            name=name,
             type_=type_,
+            url=url,
         )
 
         user_dashboard_prolab.additional_properties = d

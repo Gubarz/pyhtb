@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,6 +16,7 @@ T = TypeVar("T", bound="UserAchievementTarTypeUserOwn")
 class UserAchievementTarTypeUserOwn:
     """
     Attributes:
+        is_blood (bool | Unset):
         date (str | Unset):  Example: 14 Jul 2024.
         date_iso8601 (datetime.datetime | Unset):  Example: 2024-07-14T06:51:22+00:00.
         points (int | Unset):
@@ -23,6 +24,7 @@ class UserAchievementTarTypeUserOwn:
         experience_points (int | Unset):
     """
 
+    is_blood: bool | Unset = UNSET
     date: str | Unset = UNSET
     date_iso8601: datetime.datetime | Unset = UNSET
     points: int | Unset = UNSET
@@ -31,6 +33,8 @@ class UserAchievementTarTypeUserOwn:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        is_blood = self.is_blood
+
         date = self.date
 
         date_iso8601: str | Unset = UNSET
@@ -46,6 +50,8 @@ class UserAchievementTarTypeUserOwn:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if is_blood is not UNSET:
+            field_dict["is_blood"] = is_blood
         if date is not UNSET:
             field_dict["date"] = date
         if date_iso8601 is not UNSET:
@@ -60,8 +66,10 @@ class UserAchievementTarTypeUserOwn:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        is_blood = d.pop("is_blood", UNSET)
+
         date = d.pop("date", UNSET)
 
         _date_iso8601 = d.pop("date_iso8601", UNSET)
@@ -78,6 +86,7 @@ class UserAchievementTarTypeUserOwn:
         experience_points = d.pop("experience_points", UNSET)
 
         user_achievement_tar_type_user_own = cls(
+            is_blood=is_blood,
             date=date,
             date_iso8601=date_iso8601,
             points=points,

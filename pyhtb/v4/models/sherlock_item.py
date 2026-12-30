@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,6 +22,7 @@ class SherlockItem:
     """Schema definition for Sherlock Item
 
     Attributes:
+        has_writeup (bool | Unset):
         auth_user_has_reviewed (bool | Unset):
         avatar (str | Unset):
         category_id (int | Unset):
@@ -32,6 +33,7 @@ class SherlockItem:
         name (str | Unset):
         pinned (bool | Unset):
         play_methods (list[None | str] | None | Unset):
+        predownload (str | Unset): Reference for preparing the download.
         progress (int | Unset):
         rating (float | None | Unset):
         rating_count (int | Unset):
@@ -42,6 +44,7 @@ class SherlockItem:
         labels (list[Label] | Unset):
     """
 
+    has_writeup: bool | Unset = UNSET
     auth_user_has_reviewed: bool | Unset = UNSET
     avatar: str | Unset = UNSET
     category_id: int | Unset = UNSET
@@ -52,6 +55,7 @@ class SherlockItem:
     name: str | Unset = UNSET
     pinned: bool | Unset = UNSET
     play_methods: list[None | str] | None | Unset = UNSET
+    predownload: str | Unset = UNSET
     progress: int | Unset = UNSET
     rating: float | None | Unset = UNSET
     rating_count: int | Unset = UNSET
@@ -64,6 +68,8 @@ class SherlockItem:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.sherlock_retires_type_0 import SherlockRetiresType0
+
+        has_writeup = self.has_writeup
 
         auth_user_has_reviewed = self.auth_user_has_reviewed
 
@@ -97,6 +103,8 @@ class SherlockItem:
 
         else:
             play_methods = self.play_methods
+
+        predownload = self.predownload
 
         progress = self.progress
 
@@ -136,6 +144,8 @@ class SherlockItem:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if has_writeup is not UNSET:
+            field_dict["has_writeup"] = has_writeup
         if auth_user_has_reviewed is not UNSET:
             field_dict["auth_user_has_reviewed"] = auth_user_has_reviewed
         if avatar is not UNSET:
@@ -156,6 +166,8 @@ class SherlockItem:
             field_dict["pinned"] = pinned
         if play_methods is not UNSET:
             field_dict["play_methods"] = play_methods
+        if predownload is not UNSET:
+            field_dict["predownload"] = predownload
         if progress is not UNSET:
             field_dict["progress"] = progress
         if rating is not UNSET:
@@ -176,11 +188,13 @@ class SherlockItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.label import Label
         from ..models.sherlock_retires_type_0 import SherlockRetiresType0
 
         d = dict(src_dict)
+        has_writeup = d.pop("has_writeup", UNSET)
+
         auth_user_has_reviewed = d.pop("auth_user_has_reviewed", UNSET)
 
         avatar = d.pop("avatar", UNSET)
@@ -237,6 +251,8 @@ class SherlockItem:
 
         play_methods = _parse_play_methods(d.pop("play_methods", UNSET))
 
+        predownload = d.pop("predownload", UNSET)
+
         progress = d.pop("progress", UNSET)
 
         def _parse_rating(data: object) -> float | None | Unset:
@@ -292,6 +308,7 @@ class SherlockItem:
                 labels.append(componentsschemas_label_items_item)
 
         sherlock_item = cls(
+            has_writeup=has_writeup,
             auth_user_has_reviewed=auth_user_has_reviewed,
             avatar=avatar,
             category_id=category_id,
@@ -302,6 +319,7 @@ class SherlockItem:
             name=name,
             pinned=pinned,
             play_methods=play_methods,
+            predownload=predownload,
             progress=progress,
             rating=rating,
             rating_count=rating_count,

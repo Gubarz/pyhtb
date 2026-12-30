@@ -7,15 +7,45 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.get_review_paginated_product import GetReviewPaginatedProduct
+from ...models.get_review_paginated_sort_by_item import GetReviewPaginatedSortByItem
+from ...models.get_review_paginated_sort_type import GetReviewPaginatedSortType
 from ...models.message import Message
 from ...models.reviews import Reviews
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     product: GetReviewPaginatedProduct,
     product_id: int,
+    *,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    sort_by: list[GetReviewPaginatedSortByItem] | Unset = UNSET,
+    sort_type: GetReviewPaginatedSortType | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["page"] = page
+
+    params["per_page"] = per_page
+
+    json_sort_by: list[str] | Unset = UNSET
+    if not isinstance(sort_by, Unset):
+        json_sort_by = []
+        for sort_by_item_data in sort_by:
+            sort_by_item = sort_by_item_data.value
+            json_sort_by.append(sort_by_item)
+
+    params["sort_by[]"] = json_sort_by
+
+    json_sort_type: str | Unset = UNSET
+    if not isinstance(sort_type, Unset):
+        json_sort_type = sort_type.value
+
+    params["sort_type"] = json_sort_type
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -23,6 +53,7 @@ def _get_kwargs(
             product=quote(str(product), safe=""),
             product_id=quote(str(product_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -63,6 +94,10 @@ def sync_detailed(
     product_id: int,
     *,
     client: AuthenticatedClient | Client,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    sort_by: list[GetReviewPaginatedSortByItem] | Unset = UNSET,
+    sort_type: GetReviewPaginatedSortType | Unset = UNSET,
 ) -> Response[Message | Reviews]:
     """Retrieves reviews
 
@@ -71,6 +106,10 @@ def sync_detailed(
     Args:
         product (GetReviewPaginatedProduct):
         product_id (int):
+        page (int | Unset):
+        per_page (int | Unset):
+        sort_by (list[GetReviewPaginatedSortByItem] | Unset):
+        sort_type (GetReviewPaginatedSortType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -83,6 +122,10 @@ def sync_detailed(
     kwargs = _get_kwargs(
         product=product,
         product_id=product_id,
+        page=page,
+        per_page=per_page,
+        sort_by=sort_by,
+        sort_type=sort_type,
     )
 
     response = client.get_httpx_client().request(
@@ -97,6 +140,10 @@ def sync(
     product_id: int,
     *,
     client: AuthenticatedClient | Client,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    sort_by: list[GetReviewPaginatedSortByItem] | Unset = UNSET,
+    sort_type: GetReviewPaginatedSortType | Unset = UNSET,
 ) -> Message | Reviews | None:
     """Retrieves reviews
 
@@ -105,6 +152,10 @@ def sync(
     Args:
         product (GetReviewPaginatedProduct):
         product_id (int):
+        page (int | Unset):
+        per_page (int | Unset):
+        sort_by (list[GetReviewPaginatedSortByItem] | Unset):
+        sort_type (GetReviewPaginatedSortType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -118,6 +169,10 @@ def sync(
         product=product,
         product_id=product_id,
         client=client,
+        page=page,
+        per_page=per_page,
+        sort_by=sort_by,
+        sort_type=sort_type,
     ).parsed
 
 
@@ -126,6 +181,10 @@ async def asyncio_detailed(
     product_id: int,
     *,
     client: AuthenticatedClient | Client,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    sort_by: list[GetReviewPaginatedSortByItem] | Unset = UNSET,
+    sort_type: GetReviewPaginatedSortType | Unset = UNSET,
 ) -> Response[Message | Reviews]:
     """Retrieves reviews
 
@@ -134,6 +193,10 @@ async def asyncio_detailed(
     Args:
         product (GetReviewPaginatedProduct):
         product_id (int):
+        page (int | Unset):
+        per_page (int | Unset):
+        sort_by (list[GetReviewPaginatedSortByItem] | Unset):
+        sort_type (GetReviewPaginatedSortType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -146,6 +209,10 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         product=product,
         product_id=product_id,
+        page=page,
+        per_page=per_page,
+        sort_by=sort_by,
+        sort_type=sort_type,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -158,6 +225,10 @@ async def asyncio(
     product_id: int,
     *,
     client: AuthenticatedClient | Client,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    sort_by: list[GetReviewPaginatedSortByItem] | Unset = UNSET,
+    sort_type: GetReviewPaginatedSortType | Unset = UNSET,
 ) -> Message | Reviews | None:
     """Retrieves reviews
 
@@ -166,6 +237,10 @@ async def asyncio(
     Args:
         product (GetReviewPaginatedProduct):
         product_id (int):
+        page (int | Unset):
+        per_page (int | Unset):
+        sort_by (list[GetReviewPaginatedSortByItem] | Unset):
+        sort_type (GetReviewPaginatedSortType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,5 +255,9 @@ async def asyncio(
             product=product,
             product_id=product_id,
             client=client,
+            page=page,
+            per_page=per_page,
+            sort_by=sort_by,
+            sort_type=sort_type,
         )
     ).parsed

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -42,11 +42,7 @@ class ConnectionsResponse:
                 componentsschemas_connections_data_item: dict[str, Any]
                 if isinstance(
                     componentsschemas_connections_data_item_data, ConnectionLabEntry
-                ):
-                    componentsschemas_connections_data_item = (
-                        componentsschemas_connections_data_item_data.to_dict()
-                    )
-                elif isinstance(
+                ) or isinstance(
                     componentsschemas_connections_data_item_data, ConnectionProLabEntry
                 ):
                     componentsschemas_connections_data_item = (
@@ -68,7 +64,7 @@ class ConnectionsResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.connection_competitive_entry import ConnectionCompetitiveEntry
         from ..models.connection_lab_entry import ConnectionLabEntry
         from ..models.connection_pro_lab_entry import ConnectionProLabEntry

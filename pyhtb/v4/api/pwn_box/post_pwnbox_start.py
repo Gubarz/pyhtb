@@ -13,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    body: PwnboxRequest | PwnboxRequest | Unset = UNSET,
+    body: PwnboxRequest | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -69,7 +69,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: PwnboxRequest | PwnboxRequest | Unset = UNSET,
+    body: PwnboxRequest | Unset = UNSET,
 ) -> Response[Message | PwnboxStartResponse]:
     """Start a Pwnbox instance
 
@@ -101,7 +101,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: PwnboxRequest | PwnboxRequest | Unset = UNSET,
+    body: PwnboxRequest | Unset = UNSET,
 ) -> Message | PwnboxStartResponse | None:
     """Start a Pwnbox instance
 
@@ -128,7 +128,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: PwnboxRequest | PwnboxRequest | Unset = UNSET,
+    body: PwnboxRequest | Unset = UNSET,
 ) -> Response[Message | PwnboxStartResponse]:
     """Start a Pwnbox instance
 
@@ -158,7 +158,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: PwnboxRequest | PwnboxRequest | Unset = UNSET,
+    body: PwnboxRequest | Unset = UNSET,
 ) -> Message | PwnboxStartResponse | None:
     """Start a Pwnbox instance
 

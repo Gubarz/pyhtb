@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,13 +19,13 @@ class LatestSeason:
         id (int | Unset):
         name (str | Unset):
         state (str | Unset):
-        background_image (str | Unset):
+        background_image (None | str | Unset):
     """
 
     id: int | Unset = UNSET
     name: str | Unset = UNSET
     state: str | Unset = UNSET
-    background_image: str | Unset = UNSET
+    background_image: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,7 +35,11 @@ class LatestSeason:
 
         state = self.state
 
-        background_image = self.background_image
+        background_image: None | str | Unset
+        if isinstance(self.background_image, Unset):
+            background_image = UNSET
+        else:
+            background_image = self.background_image
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -52,7 +56,7 @@ class LatestSeason:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -60,7 +64,14 @@ class LatestSeason:
 
         state = d.pop("state", UNSET)
 
-        background_image = d.pop("background_image", UNSET)
+        def _parse_background_image(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        background_image = _parse_background_image(d.pop("background_image", UNSET))
 
         latest_season = cls(
             id=id,

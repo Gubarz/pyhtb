@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,6 +23,9 @@ class Challenge:
     """Schema definition for Challenge
 
     Attributes:
+        has_writeup (bool | Unset):
+        file_password (None | str | Unset):
+        predownload (str | Unset):
         auth_user_has_reviewed (bool | Unset):
         reviews_count (int | Unset):
         play_info (PlayInfoAlt | Unset): Alternate structure of PlayInfo used in Sherlocks and Challenges
@@ -79,6 +82,9 @@ class Challenge:
         experience_points (int | Unset):
     """
 
+    has_writeup: bool | Unset = UNSET
+    file_password: None | str | Unset = UNSET
+    predownload: str | Unset = UNSET
     auth_user_has_reviewed: bool | Unset = UNSET
     reviews_count: int | Unset = UNSET
     play_info: PlayInfoAlt | Unset = UNSET
@@ -135,6 +141,16 @@ class Challenge:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        has_writeup = self.has_writeup
+
+        file_password: None | str | Unset
+        if isinstance(self.file_password, Unset):
+            file_password = UNSET
+        else:
+            file_password = self.file_password
+
+        predownload = self.predownload
+
         auth_user_has_reviewed = self.auth_user_has_reviewed
 
         reviews_count = self.reviews_count
@@ -334,6 +350,12 @@ class Challenge:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if has_writeup is not UNSET:
+            field_dict["has_writeup"] = has_writeup
+        if file_password is not UNSET:
+            field_dict["file_password"] = file_password
+        if predownload is not UNSET:
+            field_dict["predownload"] = predownload
         if auth_user_has_reviewed is not UNSET:
             field_dict["authUserHasReviewed"] = auth_user_has_reviewed
         if reviews_count is not UNSET:
@@ -444,12 +466,25 @@ class Challenge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.difficulty_chart_type_1 import DifficultyChartType1
         from ..models.play_info_alt import PlayInfoAlt
         from ..models.tag import Tag
 
         d = dict(src_dict)
+        has_writeup = d.pop("has_writeup", UNSET)
+
+        def _parse_file_password(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        file_password = _parse_file_password(d.pop("file_password", UNSET))
+
+        predownload = d.pop("predownload", UNSET)
+
         auth_user_has_reviewed = d.pop("authUserHasReviewed", UNSET)
 
         reviews_count = d.pop("reviews_count", UNSET)
@@ -741,6 +776,9 @@ class Challenge:
         experience_points = d.pop("experience_points", UNSET)
 
         challenge = cls(
+            has_writeup=has_writeup,
+            file_password=file_password,
+            predownload=predownload,
             auth_user_has_reviewed=auth_user_has_reviewed,
             reviews_count=reviews_count,
             play_info=play_info,

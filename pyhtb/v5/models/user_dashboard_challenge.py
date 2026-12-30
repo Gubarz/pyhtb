@@ -1,189 +1,213 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="UserDashboardChallenge")
 
 
 @_attrs_define
 class UserDashboardChallenge:
-    """Summary information for a challenge card surfaced on dashboard endpoints.
+    """Dashboard challenge.
 
     Attributes:
-        difficulty (str): Challenge difficulty label.
-        url (str): Relative link to the challenge page.
-        avatar (str): Relative asset path for the challenge category icon.
-        url_name (str): Challenge slug used in URLs.
-        points (int | None): Points available for the challenge.
-        category_id (int): Numerical identifier for the challenge category.
-        category_name (str): Name of the challenge category.
-        avatar_url (str): Absolute URL for the challenge avatar.
-        rating (float | None): Average user rating for the challenge.
-        rating_count (int): Number of rating submissions.
-        progress (int | None): Completion percentage for the challenge if applicable.
-        status (None | str): Availability label such as vip.
-        id (int): Challenge identifier.
-        name (str): Challenge display name.
-        type_ (str): Resource type label (e.g., Retired Challenge).
-        experience_points (int):
+        avatar (str | Unset): Relative asset path for the challenge category icon.
+        avatar_url (str | Unset): Absolute URL for the challenge avatar.
+        category_id (int | Unset): Numerical identifier for the challenge category.
+        category_name (str | Unset): Name of the challenge category.
+        difficulty (str | Unset): Challenge difficulty label.
+        experience_points (int | Unset):
+        id (int | Unset): Challenge identifier.
+        name (str | Unset): Challenge display name.
+        points (int | None | Unset): Points available for the challenge.
+        progress (int | None | Unset): Completion percentage for the challenge if applicable.
+        rating (float | Unset): Average user rating for the challenge.
+        rating_count (int | Unset): Number of rating submissions.
+        status (None | str | Unset): Availability label such as vip.
+        type_ (str | Unset):
+        url (str | Unset): Relative link to the challenge page.
+        url_name (str | Unset): Challenge slug used in URLs.
     """
 
-    difficulty: str
-    url: str
-    avatar: str
-    url_name: str
-    points: int | None
-    category_id: int
-    category_name: str
-    avatar_url: str
-    rating: float | None
-    rating_count: int
-    progress: int | None
-    status: None | str
-    id: int
-    name: str
-    type_: str
-    experience_points: int
+    avatar: str | Unset = UNSET
+    avatar_url: str | Unset = UNSET
+    category_id: int | Unset = UNSET
+    category_name: str | Unset = UNSET
+    difficulty: str | Unset = UNSET
+    experience_points: int | Unset = UNSET
+    id: int | Unset = UNSET
+    name: str | Unset = UNSET
+    points: int | None | Unset = UNSET
+    progress: int | None | Unset = UNSET
+    rating: float | Unset = UNSET
+    rating_count: int | Unset = UNSET
+    status: None | str | Unset = UNSET
+    type_: str | Unset = UNSET
+    url: str | Unset = UNSET
+    url_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        difficulty = self.difficulty
-
-        url = self.url
-
         avatar = self.avatar
 
-        url_name = self.url_name
-
-        points: int | None
-        points = self.points
+        avatar_url = self.avatar_url
 
         category_id = self.category_id
 
         category_name = self.category_name
 
-        avatar_url = self.avatar_url
+        difficulty = self.difficulty
 
-        rating: float | None
-        rating = self.rating
-
-        rating_count = self.rating_count
-
-        progress: int | None
-        progress = self.progress
-
-        status: None | str
-        status = self.status
+        experience_points = self.experience_points
 
         id = self.id
 
         name = self.name
 
+        points: int | None | Unset
+        if isinstance(self.points, Unset):
+            points = UNSET
+        else:
+            points = self.points
+
+        progress: int | None | Unset
+        if isinstance(self.progress, Unset):
+            progress = UNSET
+        else:
+            progress = self.progress
+
+        rating = self.rating
+
+        rating_count = self.rating_count
+
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
+
         type_ = self.type_
 
-        experience_points = self.experience_points
+        url = self.url
+
+        url_name = self.url_name
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "difficulty": difficulty,
-                "url": url,
-                "avatar": avatar,
-                "urlName": url_name,
-                "points": points,
-                "categoryID": category_id,
-                "categoryName": category_name,
-                "avatarUrl": avatar_url,
-                "rating": rating,
-                "ratingCount": rating_count,
-                "progress": progress,
-                "status": status,
-                "id": id,
-                "name": name,
-                "type": type_,
-                "experiencePoints": experience_points,
-            }
-        )
+        field_dict.update({})
+        if avatar is not UNSET:
+            field_dict["avatar"] = avatar
+        if avatar_url is not UNSET:
+            field_dict["avatarUrl"] = avatar_url
+        if category_id is not UNSET:
+            field_dict["categoryID"] = category_id
+        if category_name is not UNSET:
+            field_dict["categoryName"] = category_name
+        if difficulty is not UNSET:
+            field_dict["difficulty"] = difficulty
+        if experience_points is not UNSET:
+            field_dict["experiencePoints"] = experience_points
+        if id is not UNSET:
+            field_dict["id"] = id
+        if name is not UNSET:
+            field_dict["name"] = name
+        if points is not UNSET:
+            field_dict["points"] = points
+        if progress is not UNSET:
+            field_dict["progress"] = progress
+        if rating is not UNSET:
+            field_dict["rating"] = rating
+        if rating_count is not UNSET:
+            field_dict["ratingCount"] = rating_count
+        if status is not UNSET:
+            field_dict["status"] = status
+        if type_ is not UNSET:
+            field_dict["type"] = type_
+        if url is not UNSET:
+            field_dict["url"] = url
+        if url_name is not UNSET:
+            field_dict["urlName"] = url_name
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        difficulty = d.pop("difficulty")
+        avatar = d.pop("avatar", UNSET)
 
-        url = d.pop("url")
+        avatar_url = d.pop("avatarUrl", UNSET)
 
-        avatar = d.pop("avatar")
+        category_id = d.pop("categoryID", UNSET)
 
-        url_name = d.pop("urlName")
+        category_name = d.pop("categoryName", UNSET)
 
-        def _parse_points(data: object) -> int | None:
+        difficulty = d.pop("difficulty", UNSET)
+
+        experience_points = d.pop("experiencePoints", UNSET)
+
+        id = d.pop("id", UNSET)
+
+        name = d.pop("name", UNSET)
+
+        def _parse_points(data: object) -> int | None | Unset:
             if data is None:
                 return data
-            return cast(int | None, data)
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        points = _parse_points(d.pop("points"))
+        points = _parse_points(d.pop("points", UNSET))
 
-        category_id = d.pop("categoryID")
-
-        category_name = d.pop("categoryName")
-
-        avatar_url = d.pop("avatarUrl")
-
-        def _parse_rating(data: object) -> float | None:
+        def _parse_progress(data: object) -> int | None | Unset:
             if data is None:
                 return data
-            return cast(float | None, data)
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        rating = _parse_rating(d.pop("rating"))
+        progress = _parse_progress(d.pop("progress", UNSET))
 
-        rating_count = d.pop("ratingCount")
+        rating = d.pop("rating", UNSET)
 
-        def _parse_progress(data: object) -> int | None:
+        rating_count = d.pop("ratingCount", UNSET)
+
+        def _parse_status(data: object) -> None | str | Unset:
             if data is None:
                 return data
-            return cast(int | None, data)
-
-        progress = _parse_progress(d.pop("progress"))
-
-        def _parse_status(data: object) -> None | str:
-            if data is None:
+            if isinstance(data, Unset):
                 return data
-            return cast(None | str, data)
+            return cast(None | str | Unset, data)
 
-        status = _parse_status(d.pop("status"))
+        status = _parse_status(d.pop("status", UNSET))
 
-        id = d.pop("id")
+        type_ = d.pop("type", UNSET)
 
-        name = d.pop("name")
+        url = d.pop("url", UNSET)
 
-        type_ = d.pop("type")
-
-        experience_points = d.pop("experiencePoints")
+        url_name = d.pop("urlName", UNSET)
 
         user_dashboard_challenge = cls(
-            difficulty=difficulty,
-            url=url,
             avatar=avatar,
-            url_name=url_name,
-            points=points,
+            avatar_url=avatar_url,
             category_id=category_id,
             category_name=category_name,
-            avatar_url=avatar_url,
-            rating=rating,
-            rating_count=rating_count,
-            progress=progress,
-            status=status,
+            difficulty=difficulty,
+            experience_points=experience_points,
             id=id,
             name=name,
+            points=points,
+            progress=progress,
+            rating=rating,
+            rating_count=rating_count,
+            status=status,
             type_=type_,
-            experience_points=experience_points,
+            url=url,
+            url_name=url_name,
         )
 
         user_dashboard_challenge.additional_properties = d

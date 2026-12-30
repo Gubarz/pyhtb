@@ -18,11 +18,26 @@ def _get_kwargs(
     leaderboard: GetSeasonLeaderboardLeaderboard,
     *,
     season: str | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    keyword: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    league_rank: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["season"] = season
+
+    params["page"] = page
+
+    params["per_page"] = per_page
+
+    params["keyword"] = keyword
+
+    params["country"] = country
+
+    params["league_rank"] = league_rank
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -72,14 +87,24 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     season: str | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    keyword: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    league_rank: str | Unset = UNSET,
 ) -> Response[Message | SeasonPlayersLeaderboardResponse]:
-    """Season Leaderboar
+    """Season leaderboard
 
-     Get /season/players/leaderboard
+     List players or teams in the selected season.
 
     Args:
         leaderboard (GetSeasonLeaderboardLeaderboard):
         season (str | Unset):
+        page (int | Unset):
+        per_page (int | Unset):
+        keyword (str | Unset):  Example: hack.
+        country (str | Unset):  Example: US.
+        league_rank (str | Unset):  Example: bronze.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -92,6 +117,11 @@ def sync_detailed(
     kwargs = _get_kwargs(
         leaderboard=leaderboard,
         season=season,
+        page=page,
+        per_page=per_page,
+        keyword=keyword,
+        country=country,
+        league_rank=league_rank,
     )
 
     response = client.get_httpx_client().request(
@@ -106,14 +136,24 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     season: str | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    keyword: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    league_rank: str | Unset = UNSET,
 ) -> Message | SeasonPlayersLeaderboardResponse | None:
-    """Season Leaderboar
+    """Season leaderboard
 
-     Get /season/players/leaderboard
+     List players or teams in the selected season.
 
     Args:
         leaderboard (GetSeasonLeaderboardLeaderboard):
         season (str | Unset):
+        page (int | Unset):
+        per_page (int | Unset):
+        keyword (str | Unset):  Example: hack.
+        country (str | Unset):  Example: US.
+        league_rank (str | Unset):  Example: bronze.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -127,6 +167,11 @@ def sync(
         leaderboard=leaderboard,
         client=client,
         season=season,
+        page=page,
+        per_page=per_page,
+        keyword=keyword,
+        country=country,
+        league_rank=league_rank,
     ).parsed
 
 
@@ -135,14 +180,24 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     season: str | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    keyword: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    league_rank: str | Unset = UNSET,
 ) -> Response[Message | SeasonPlayersLeaderboardResponse]:
-    """Season Leaderboar
+    """Season leaderboard
 
-     Get /season/players/leaderboard
+     List players or teams in the selected season.
 
     Args:
         leaderboard (GetSeasonLeaderboardLeaderboard):
         season (str | Unset):
+        page (int | Unset):
+        per_page (int | Unset):
+        keyword (str | Unset):  Example: hack.
+        country (str | Unset):  Example: US.
+        league_rank (str | Unset):  Example: bronze.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,6 +210,11 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         leaderboard=leaderboard,
         season=season,
+        page=page,
+        per_page=per_page,
+        keyword=keyword,
+        country=country,
+        league_rank=league_rank,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -167,14 +227,24 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     season: str | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
+    keyword: str | Unset = UNSET,
+    country: str | Unset = UNSET,
+    league_rank: str | Unset = UNSET,
 ) -> Message | SeasonPlayersLeaderboardResponse | None:
-    """Season Leaderboar
+    """Season leaderboard
 
-     Get /season/players/leaderboard
+     List players or teams in the selected season.
 
     Args:
         leaderboard (GetSeasonLeaderboardLeaderboard):
         season (str | Unset):
+        page (int | Unset):
+        per_page (int | Unset):
+        keyword (str | Unset):  Example: hack.
+        country (str | Unset):  Example: US.
+        league_rank (str | Unset):  Example: bronze.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -189,5 +259,10 @@ async def asyncio(
             leaderboard=leaderboard,
             client=client,
             season=season,
+            page=page,
+            per_page=per_page,
+            keyword=keyword,
+            country=country,
+            league_rank=league_rank,
         )
     ).parsed

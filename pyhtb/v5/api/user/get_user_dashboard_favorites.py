@@ -56,7 +56,7 @@ def sync_detailed(
 ) -> Response[GenericErrorResponse | UserDashboardCollections]:
     """User Dashboard Favorites
 
-     User Dashboard Favorites
+     Lists the user's favorite content.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -81,7 +81,7 @@ def sync(
 ) -> GenericErrorResponse | UserDashboardCollections | None:
     """User Dashboard Favorites
 
-     User Dashboard Favorites
+     Lists the user's favorite content.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -102,7 +102,7 @@ async def asyncio_detailed(
 ) -> Response[GenericErrorResponse | UserDashboardCollections]:
     """User Dashboard Favorites
 
-     User Dashboard Favorites
+     Lists the user's favorite content.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -125,7 +125,7 @@ async def asyncio(
 ) -> GenericErrorResponse | UserDashboardCollections | None:
     """User Dashboard Favorites
 
-     User Dashboard Favorites
+     Lists the user's favorite content.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

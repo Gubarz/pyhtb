@@ -14,6 +14,7 @@ from ...models.get_machines_sort_by import GetMachinesSortBy
 from ...models.get_machines_sort_type import GetMachinesSortType
 from ...models.get_machines_sp_tier import GetMachinesSpTier
 from ...models.get_machines_state_item import GetMachinesStateItem
+from ...models.get_machines_tags import GetMachinesTags
 from ...models.get_machines_todo import GetMachinesTodo
 from ...models.machines_response import MachinesResponse
 from ...types import UNSET, Response, Unset
@@ -32,6 +33,7 @@ def _get_kwargs(
     sort_type: GetMachinesSortType | Unset = UNSET,
     free: GetMachinesFree | Unset = UNSET,
     todo: GetMachinesTodo | Unset = UNSET,
+    tags: GetMachinesTags | Unset = UNSET,
     sp_tier: GetMachinesSpTier | Unset = UNSET,
 ) -> dict[str, Any]:
 
@@ -74,7 +76,7 @@ def _get_kwargs(
     if not isinstance(show_completed, Unset):
         json_show_completed = show_completed.value
 
-    params["show_completed"] = json_show_completed
+    params["showCompleted"] = json_show_completed
 
     json_sort_by: str | Unset = UNSET
     if not isinstance(sort_by, Unset):
@@ -99,6 +101,12 @@ def _get_kwargs(
         json_todo = todo.value
 
     params["todo"] = json_todo
+
+    json_tags: dict[str, Any] | Unset = UNSET
+    if not isinstance(tags, Unset):
+        json_tags = tags.to_dict()
+    if not isinstance(json_tags, Unset):
+        params.update(json_tags)
 
     json_sp_tier: int | Unset = UNSET
     if not isinstance(sp_tier, Unset):
@@ -161,11 +169,12 @@ def sync_detailed(
     sort_type: GetMachinesSortType | Unset = UNSET,
     free: GetMachinesFree | Unset = UNSET,
     todo: GetMachinesTodo | Unset = UNSET,
+    tags: GetMachinesTags | Unset = UNSET,
     sp_tier: GetMachinesSpTier | Unset = UNSET,
 ) -> Response[GenericErrorResponse | MachinesResponse]:
     """Get Machines
 
-     Machines
+     List machines.
 
     Args:
         per_page (int | Unset):
@@ -179,6 +188,7 @@ def sync_detailed(
         sort_type (GetMachinesSortType | Unset):
         free (GetMachinesFree | Unset):
         todo (GetMachinesTodo | Unset):
+        tags (GetMachinesTags | Unset):
         sp_tier (GetMachinesSpTier | Unset):
 
     Raises:
@@ -201,6 +211,7 @@ def sync_detailed(
         sort_type=sort_type,
         free=free,
         todo=todo,
+        tags=tags,
         sp_tier=sp_tier,
     )
 
@@ -225,11 +236,12 @@ def sync(
     sort_type: GetMachinesSortType | Unset = UNSET,
     free: GetMachinesFree | Unset = UNSET,
     todo: GetMachinesTodo | Unset = UNSET,
+    tags: GetMachinesTags | Unset = UNSET,
     sp_tier: GetMachinesSpTier | Unset = UNSET,
 ) -> GenericErrorResponse | MachinesResponse | None:
     """Get Machines
 
-     Machines
+     List machines.
 
     Args:
         per_page (int | Unset):
@@ -243,6 +255,7 @@ def sync(
         sort_type (GetMachinesSortType | Unset):
         free (GetMachinesFree | Unset):
         todo (GetMachinesTodo | Unset):
+        tags (GetMachinesTags | Unset):
         sp_tier (GetMachinesSpTier | Unset):
 
     Raises:
@@ -266,6 +279,7 @@ def sync(
         sort_type=sort_type,
         free=free,
         todo=todo,
+        tags=tags,
         sp_tier=sp_tier,
     ).parsed
 
@@ -284,11 +298,12 @@ async def asyncio_detailed(
     sort_type: GetMachinesSortType | Unset = UNSET,
     free: GetMachinesFree | Unset = UNSET,
     todo: GetMachinesTodo | Unset = UNSET,
+    tags: GetMachinesTags | Unset = UNSET,
     sp_tier: GetMachinesSpTier | Unset = UNSET,
 ) -> Response[GenericErrorResponse | MachinesResponse]:
     """Get Machines
 
-     Machines
+     List machines.
 
     Args:
         per_page (int | Unset):
@@ -302,6 +317,7 @@ async def asyncio_detailed(
         sort_type (GetMachinesSortType | Unset):
         free (GetMachinesFree | Unset):
         todo (GetMachinesTodo | Unset):
+        tags (GetMachinesTags | Unset):
         sp_tier (GetMachinesSpTier | Unset):
 
     Raises:
@@ -324,6 +340,7 @@ async def asyncio_detailed(
         sort_type=sort_type,
         free=free,
         todo=todo,
+        tags=tags,
         sp_tier=sp_tier,
     )
 
@@ -346,11 +363,12 @@ async def asyncio(
     sort_type: GetMachinesSortType | Unset = UNSET,
     free: GetMachinesFree | Unset = UNSET,
     todo: GetMachinesTodo | Unset = UNSET,
+    tags: GetMachinesTags | Unset = UNSET,
     sp_tier: GetMachinesSpTier | Unset = UNSET,
 ) -> GenericErrorResponse | MachinesResponse | None:
     """Get Machines
 
-     Machines
+     List machines.
 
     Args:
         per_page (int | Unset):
@@ -364,6 +382,7 @@ async def asyncio(
         sort_type (GetMachinesSortType | Unset):
         free (GetMachinesFree | Unset):
         todo (GetMachinesTodo | Unset):
+        tags (GetMachinesTags | Unset):
         sp_tier (GetMachinesSpTier | Unset):
 
     Raises:
@@ -388,6 +407,7 @@ async def asyncio(
             sort_type=sort_type,
             free=free,
             todo=todo,
+            tags=tags,
             sp_tier=sp_tier,
         )
     ).parsed
