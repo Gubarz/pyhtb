@@ -141,20 +141,21 @@ def test_vpn_status_none_is_warning(runner, fake_sdk):
 # --- whoami / profile -------------------------------------------------------
 
 def _profile(name="neo"):
-    return NS(status_code=200, parsed=NS(user_stats=NS(
+    return NS(status_code=200, parsed=NS(profile=NS(
         name=name, id=1, rank="Pro Hacker", points=100, system_owns=5, user_owns=10,
     )))
 
 
 def test_whoami_ok(runner, fake_sdk):
-    fake_sdk.v4.get_user_profile_summary_detailed.return_value = _profile()
+    fake_sdk.v4.get_user_info_detailed.return_value = NS(status_code=200, parsed=NS(info=NS(id=1)))
+    fake_sdk.v4.get_user_profile_basic_detailed.return_value = _profile()
     result = runner.invoke(cli, ["whoami"])
     assert result.exit_code == 0
     assert "neo" in result.output
 
 
 def test_whoami_auth_failure_exits_nonzero(runner, fake_sdk):
-    fake_sdk.v4.get_user_profile_summary_detailed.return_value = NS(status_code=403, parsed=None)
+    fake_sdk.v4.get_user_info_detailed.return_value = NS(status_code=403, parsed=None)
     result = runner.invoke(cli, ["whoami"])
     assert result.exit_code != 0
     assert "Authentication failed" in result.output

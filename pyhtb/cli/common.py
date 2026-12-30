@@ -83,18 +83,27 @@ def fetch_profile(sdk: PyHTB, success_message: str):
     before rendering the details panel and returning the parsed profile. Calls
     :func:`fail` (exiting nonzero) if the request was not successful.
     """
-    response = sdk.v4.get_user_profile_summary_detailed()
+    response = sdk.v4.get_user_info_detailed()
     if response.status_code != 200:
         fail(f"Authentication failed. Status: {response.status_code}")
 
-    profile = response.parsed
-    formatter.print_success(success_message.format(name=profile.user_stats.name))
+    info = getattr(response.parsed, "info", None)
+    if not info or not info.id:
+        fail("The authenticated user has no profile ID.")
+
+    response = sdk.v4.get_user_profile_basic_detailed(user_id=info.id)
+    if response.status_code != 200:
+        fail_api("load profile", response)
+    profile = getattr(response.parsed, "profile", None)
+    if not profile:
+        fail("No profile returned for the authenticated user.")
+
+    formatter.print_success(success_message.format(name=profile.name))
     render_profile_details("Profile Information", profile)
     return profile
 
 
-def render_profile_details(title: str, profile) -> None:
-    stats = profile.user_stats
+def render_profile_details(title: str, stats) -> None:
     details = {
         "Username": stats.name,
         "ID": stats.id,
