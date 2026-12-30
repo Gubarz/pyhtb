@@ -107,13 +107,30 @@ print(f"Parsed Body Model: {response.parsed}")
 
 ## Supported APIs and Specs
 
-The SDK is compiled from official and community-maintained reverse-engineered OpenAPI specifications:
+The SDK uses community-maintained OpenAPI specifications for the HTB APIs.
 
 | Version | Description | Target Submodule |
 | :--- | :--- | :--- |
 | **API v4** | Primary platform endpoints (User, Teams, Challenges, Tracks, etc.) | `client.v4` |
 | **API v5** | Modern dashboard & user activity endpoints (Machines status, University, User dashboard) | `client.v5` |
 | **Experience v1** | Experience, Levels, and Streak endpoints | `client.experience_v1` |
+
+---
+
+## Upgrading from 0.1.4 to 0.2.0
+
+The refreshed specifications add 106 operations and retire four v4 methods. The same changes apply to the async and detailed variants.
+
+| Previous call | Current call |
+| --- | --- |
+| `client.v4.get_machine_active()` | `client.v5.get_virtual_machine_active()` |
+| `client.v4.get_user_connection_status()` | `client.v4.get_connection_status()` |
+| `client.v4.get_user_profile_summary()` | Read `info.id` from `client.v4.get_user_info()`, then call `client.v4.get_user_profile_basic(user_id)` and read `profile`. |
+| `client.v4.get_user_followers()` | The current spec has no equivalent. |
+
+For `get_season_leaderboard_top`, use the optional integer `number` to select the result count. The old `period` parameter is gone. Pass `body=` explicitly when submitting a machine or challenge flag or calling a VM action that requires a request body.
+
+Some operations have no documented response model. Use their `_detailed` or `_async_detailed` methods to read the status, headers and raw content.
 
 ---
 
@@ -218,17 +235,14 @@ pyhtb machine own Checkpoint "$FLAG" && echo "owned!" || echo "submission failed
 
 ## Code Regeneration
 
-The SDK contains a build pipeline to automatically compile clients from raw OpenAPI YAML specs and refresh the generated public facade plus typing stub. To regenerate the submodules after modifying any specification, execute:
-
-```bash
-./api/regen.sh
-```
-
-This requires the code generation extra:
+Install the generator in a virtual environment and run the script from the repository root.
 
 ```bash
 python -m pip install -e '.[codegen]'
+./api/regen.sh
 ```
+
+Replace the YAML bundles under `api/` when updating the API. The script adapts temporary copies in `scripts/generate_clients.py` and checks for generator warnings and missing operations before replacing the versioned clients. It then rebuilds the public methods and typing stub through `scripts/generate_init_stub.py`. Keep Python-specific fixes in those scripts so regeneration preserves them.
 
 ---
 
